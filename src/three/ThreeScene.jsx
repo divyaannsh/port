@@ -36,11 +36,12 @@ export default function ThreeScene() {
   return (
     <div style={{ position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', pointerEvents: 'none', zIndex: 0 }}>
       <Canvas camera={{ position: [0, 0.4, 8.5], fov: 44 }} gl={{ alpha: true, antialias: true }} dpr={[1, 2]} style={{ pointerEvents: 'none' }}>
-        {/* Brightened ambient so robot body is clearly visible */}
-        <ambientLight color="#c8d8ff" intensity={6} />
-        <directionalLight position={[4, 8, 4]} intensity={3.5} color="#ffffff" />
-        <directionalLight position={[-4, 3, 3]} intensity={2.0} color="#a0c4ff" />
-        <directionalLight position={[0, -2, 6]} intensity={2.5} color="#dbeafe" />
+        {/* Cool teal rim lighting — matches new navy theme */}
+        <ambientLight color="#c8e8ff" intensity={5.5} />
+        <directionalLight position={[4, 8, 4]} intensity={3.0} color="#ffffff" />
+        <directionalLight position={[-4, 3, 3]} intensity={1.8} color="#a0d4ff" />
+        <directionalLight position={[0, -2, 6]} intensity={2.2} color="#dbeafe" />
+        <pointLight position={[2, 2, 3]} intensity={1.2} color="#00e5cc" distance={12} />
         <CameraRig mouseX={mouseX} mouseY={mouseY} />
         <HeroScene mouseX={mouseX} mouseY={mouseY} />
       </Canvas>

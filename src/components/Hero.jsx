@@ -3,14 +3,14 @@ import { useEffect, useRef, useState } from 'react';
 import styles from './Hero.module.css';
 
 const TERMINAL_LINES = [
-  { delay: 0,    text: '$ initializing divyansh.dev', color: '#64ffda' },
+  { delay: 0,    text: '$ initializing divyansh.dev', color: '#00e5cc' },
   { delay: 500,  text: '> loading: CardioX ECG v4.2 ✓ shipped', color: '#4ade80' },
   { delay: 1100, text: '> ecg_leads: 12 | arrhythmias: 15+ detected', color: '#94a3b8' },
-  { delay: 1700, text: '> ai_stack: LangChain, FAISS, LLaMA3, RAG', color: '#a78bfa' },
-  { delay: 2300, text: '> uptime: 99.9% | patients/day: 500+', color: '#ffd166' },
+  { delay: 1700, text: '> ai_stack: LangChain, FAISS, LLaMA3, RAG', color: '#818cf8' },
+  { delay: 2300, text: '> uptime: 99.9% | patients/day: 500+', color: '#f59e0b' },
   { delay: 2900, text: '> aws_lambda: [activate, validate, auth] ✓', color: '#94a3b8' },
   { delay: 3500, text: '> status: AVAILABLE_FOR_HIRE', color: '#4ade80' },
-  { delay: 4100, text: '█', color: '#64ffda', cursor: true },
+  { delay: 4100, text: '█', color: '#00e5cc', cursor: true },
 ];
 
 function TerminalLine({ line, index }) {
@@ -129,11 +129,11 @@ export default function Hero() {
         {/* skill bars */}
         <div className={styles.skillBars}>
           {[
-            { label: 'Python / Medical', pct: 97, color: '#64ffda' },
-            { label: 'React.js / TS', pct: 94, color: '#a78bfa' },
-            { label: 'Signal Processing', pct: 90, color: '#ffd166' },
-            { label: 'LangChain / AI', pct: 85, color: '#60a5fa' },
-            { label: 'AWS / DevOps', pct: 80, color: '#f472b6' },
+            { label: 'Python / Medical', pct: 97, color: '#00e5cc' },
+            { label: 'React.js / TS',    pct: 94, color: '#818cf8' },
+            { label: 'Signal Processing',pct: 90, color: '#f59e0b' },
+            { label: 'LangChain / AI',   pct: 85, color: '#f472b6' },
+            { label: 'AWS / DevOps',     pct: 80, color: '#60a5fa' },
           ].map(s => (
             <div key={s.label} className={styles.barRow}>
               <div className={styles.barMeta}>

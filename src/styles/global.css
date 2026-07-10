@@ -1,53 +1,116 @@
-/* ── Dark mode only ── */
+/* ═══════════════════════════════════════════════════
+   GLOBAL — Glassmorphism × Neobrutalism Design System
+   ═══════════════════════════════════════════════════ */
+@import url('https://fonts.googleapis.com/css2?family=Cabinet+Grotesk:wght@400;500;700;900&family=Fira+Code:wght@300;400;500&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
 :root {
-  --bg: #03030d;
-  --bg2: #06061a;
-  --surface: #0a0a1f;
-  --accent: #64ffda;
-  --accent2: #ff6584;
-  --accent3: #ffd166;
-  --purple: #a78bfa;
-  --blue: #60a5fa;
-  --orange: #f97316;
-  --text: #e2e8f0;
-  --muted: #4b6280;
-  --border: rgba(255, 255, 255, 0.05);
+  /* ── Background layers ── */
+  --bg:       #07071a;
+  --bg2:      #0b0b22;
+  --surface:  rgba(255, 255, 255, 0.04);
+
+  /* ── Primary accent — Electric Teal ── */
+  --accent:   #00e5cc;
+  --accent-rgb: 0, 229, 204;
+
+  /* ── Secondary accents ── */
+  --accent2:  #f59e0b;    /* Amber gold */
+  --accent3:  #818cf8;    /* Lavender   */
+  --accent4:  #f472b6;    /* Pink       */
+  --green:    #4ade80;
+
+  /* ── Neobrutalism shadows ── */
+  --neo-teal:   4px 4px 0px rgba(0, 229, 204, 0.5);
+  --neo-amber:  4px 4px 0px rgba(245, 158, 11, 0.5);
+  --neo-strong: 6px 6px 0px var(--accent);
+
+  /* ── Text ── */
+  --text:   #f1f5f9;
+  --muted:  #94a3b8;
+
+  /* ── Borders ── */
+  --border:       rgba(255, 255, 255, 0.08);
+  --border-teal:  rgba(0, 229, 204, 0.2);
+  --border-glass: rgba(255, 255, 255, 0.12);
+
+  /* ── Glass ── */
+  --glass-bg:     rgba(255, 255, 255, 0.04);
+  --glass-bg-md:  rgba(255, 255, 255, 0.07);
+  --glass-bg-hi:  rgba(255, 255, 255, 0.1);
+  --glass-blur:   blur(20px);
+  --glass-blur-sm:blur(12px);
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+/* ── Reset ── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: 'Cabinet Grotesk', sans-serif;
+  font-family: 'Space Grotesk', 'Cabinet Grotesk', sans-serif;
   overflow-x: hidden;
+  position: relative;
 }
 
-a {
-  text-decoration: none;
-  color: inherit;
+/* ── Animated gradient bg mesh ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 50% at 20% 0%, rgba(0,229,204,0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 100%, rgba(129,140,248,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 60% at 50% 50%, rgba(245,158,11,0.03) 0%, transparent 70%);
 }
 
-::-webkit-scrollbar {
-  width: 3px;
+/* ── Subtle grid overlay ── */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+  background-size: 60px 60px;
 }
 
-::-webkit-scrollbar-track {
-  background: var(--bg);
-}
+a { text-decoration: none; color: inherit; }
 
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
 ::-webkit-scrollbar-thumb {
-  background: var(--accent);
+  background: linear-gradient(180deg, var(--accent), var(--accent3));
+  border-radius: 4px;
 }
 
-::selection {
-  background: rgba(100, 255, 218, 0.15);
+::selection { background: rgba(0,229,204,0.18); color: #fff; }
+
+/* ═══ GLASS UTILITIES ═══ */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--border-glass);
+}
+
+/* ═══ NEO BUTTON ═══ */
+.neo-btn {
+  border: 2px solid currentColor;
+  box-shadow: 3px 3px 0 currentColor;
+  transition: box-shadow 0.15s, transform 0.15s;
+}
+.neo-btn:hover {
+  box-shadow: 5px 5px 0 currentColor;
+  transform: translate(-1px, -1px);
+}
+.neo-btn:active {
+  box-shadow: 1px 1px 0 currentColor;
+  transform: translate(1px, 1px);
 }

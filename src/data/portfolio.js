@@ -50,7 +50,7 @@ export const projects = [
     stack: ['Python', 'PyQt5', 'SciPy', 'AWS Lambda', 'PostgreSQL', 'Matplotlib'],
     link: '#',
     span: 12,
-    accent: '#64ffda',
+    accent: '#00e5cc',
     isFeatured: true,
     badge: '🏥 Production · 3 Hospitals · 500+ Daily Patients',
     stats: [
@@ -67,7 +67,34 @@ export const projects = [
     stack: ['Python', 'LangChain', 'FAISS', 'Groq Whisper', 'LLaMA3', 'Gradio'],
     link: 'https://github.com/divyaannsh/voicebotllm',
     span: 7,
-    accent: '#a78bfa',
+    accent: '#00e5cc',
+  },
+  {
+    name: 'TriageFlow 🏥',
+    cat: 'Medical AI / Multi-Agent',
+    desc: 'Multi-agent clinical intake assistant built with LangGraph + Groq. Takes free-text patient intake and produces a grounding-audited draft referral note — with a conditional urgent/routine branch visible to the reviewer at every step. 5-agent pipeline: symptom extraction → urgency classification (rules-first) → drug interaction check (pure Python, no LLM) → referral drafting → grounding audit via difflib SequenceMatcher.',
+    stack: ['LangGraph', 'Groq', 'LLaMA3', 'Gradio', 'Python', 'difflib'],
+    link: 'https://github.com/divyaannsh/triage',
+    span: 5,
+    accent: '#818cf8',
+    badge: '🩺 5-Agent Pipeline · Grounding Audited',
+  },
+  {
+    name: 'TrueSkin Clinical Platform',
+    cat: 'Clinical AI · Full-Stack Platform',
+    desc: 'Zero-hardware, browser-based clinical pre-screening platform — live on Render. Patients complete a 3-module intake in under 5 minutes using only a webcam. EfficientNet-B0 skin disease classifier (5 conditions, 70.6% accuracy on Fitzpatrick17k + HAM10000 + DDI). rPPG CHROM/POS pipeline via WebRTC: BPM, HRV RMSSD, breathing rate, autonomic stress index. Sleep apnea STOP-BANG + retrognathia jaw angle (MediaPipe FaceLandmarker) + neck circumference via credit card calibration. FastAPI backend · Supabase · Twilio OTP · Docker on Render.',
+    stack: ['PyTorch', 'EfficientNet', 'MediaPipe', 'FastAPI', 'React 19', 'Supabase', 'Twilio', 'Docker'],
+    link: 'https://sleep-458w.onrender.com',
+    span: 12,
+    accent: '#00e5cc',
+    isLive: true,
+    badge: '🏥 Live · 3 Clinical Modules · EfficientNet + rPPG + STOP-BANG',
+    stats: [
+      { num: '3', label: 'Clinical Modules' },
+      { num: '70.6%', label: 'Skin Model Acc.' },
+      { num: '5', label: 'Skin Conditions' },
+      { num: '<5min', label: 'Patient Intake' },
+    ],
   },
   {
     name: 'SmartFlow AI',
@@ -76,7 +103,7 @@ export const projects = [
     stack: ['TypeScript', 'React', 'Node.js', 'SQLite', 'JWT', 'Railway'],
     link: 'https://smartflow-frontend-44hm.vercel.app/',
     span: 5,
-    accent: '#64ffda',
+    accent: '#f59e0b',
     isLive: true,
   },
   {
@@ -86,7 +113,7 @@ export const projects = [
     stack: ['LaBSE', 'FAISS', 'LangChain', 'Gradio', 'scikit-learn'],
     link: 'https://github.com/divyaannsh/Multi-Lingual-Product-Review-Analyzer-Multilingual-RAG-',
     span: 6,
-    accent: '#a78bfa',
+    accent: '#818cf8',
   },
   {
     name: 'Object Detection App',
@@ -95,7 +122,7 @@ export const projects = [
     stack: ['TensorFlow', 'Python', 'OpenCV', 'React'],
     link: 'https://github.com/divyaannsh/Objectify',
     span: 6,
-    accent: '#ffd166',
+    accent: '#fbbf24',
   },
   {
     name: 'Farmer Dashboard',
@@ -104,7 +131,7 @@ export const projects = [
     stack: ['React.js', 'Tailwind', 'Node.js', 'Vercel'],
     link: 'https://github.com/divyaannsh/Farmer-dashboard',
     span: 12,
-    accent: '#64ffda',
+    accent: '#4ade80',
     isLive: true,
   },
   {
@@ -114,7 +141,7 @@ export const projects = [
     stack: ['React.js', 'MongoDB', 'Stripe', 'Chart.js', 'Redux'],
     link: 'https://github.com/divyaannsh/Sociapa',
     span: 6,
-    accent: '#60a5fa',
+    accent: '#f472b6',
   },
   {
     name: 'Blinkit Sales Dashboard',
@@ -123,7 +150,7 @@ export const projects = [
     stack: ['Python', 'Plotly', 'Pandas', 'Dash', 'NumPy'],
     link: 'https://github.com/divyaannsh/Blinkit-Dashboard',
     span: 6,
-    accent: '#ffd166',
+    accent: '#fbbf24',
   },
   {
     name: 'AtlasBazaar',
@@ -132,7 +159,7 @@ export const projects = [
     stack: ['React.js', 'Redux Toolkit', 'Tailwind CSS', 'Node.js'],
     link: 'https://github.com/divyaannsh/E-commerce',
     span: 4,
-    accent: '#ff6584',
+    accent: '#f472b6',
   },
   {
     name: 'Luxor',
@@ -151,7 +178,7 @@ export const projects = [
     stack: ['React.js', 'Framer Motion', 'Locomotive Scroll'],
     link: 'https://github.com/divyaannsh/OchiFramer',
     span: 4,
-    accent: '#a78bfa',
+    accent: '#818cf8',
   },
 ];
 
@@ -164,7 +191,7 @@ export const hackathons = [
     period: 'January 2024',
     badge: '🏆 Organizer · 100+ Participants',
     desc: 'Orchestrated the Hack Crack hackathon at college, attracting 100+ participants and driving innovative tech projects. Managed end-to-end coordination — from problem statement curation to judging panel, team registrations, and live event management.',
-    color: '#ffd166',
+    color: '#e85520',
   },
   {
     name: 'Sainya Ranakshetram 2.0',
@@ -172,7 +199,7 @@ export const hackathons = [
     period: 'Oct 2022 — Jan 2023',
     badge: '⚔️ Level 3 Qualified',
     desc: "Qualified for Level 3 of this prestigious national defense cybersecurity challenge. Demonstrated expertise in ethical hacking, secure software development, and real-world defense cybersecurity strategies competing alongside India's best security engineers.",
-    color: '#64ffda',
+    color: '#fbbf24',
   },
   {
     name: 'IBM Hack Challenge',
@@ -180,14 +207,14 @@ export const hackathons = [
     period: 'Jul — Aug 2023',
     badge: '⚡ EV Infrastructure',
     desc: "EV Charging Infrastructure — built a system leveraging the Alternative Fueling Station Locator to guide electric vehicles to available charging points in real-time, tackling India's critical green energy challenge.",
-    color: '#60a5fa',
+    color: '#f59e0b',
   },
 ];
 
 export const skills = [
   {
     label: '// Clinical & Signal Processing',
-    color: '#64ffda',
+    color: '#e85520',
     items: [
       { name: 'Python · PyQt5', level: 5 },
       { name: 'SciPy / Matplotlib', level: 4 },
@@ -199,7 +226,7 @@ export const skills = [
   },
   {
     label: '// AI / Data',
-    color: '#a78bfa',
+    color: '#fbbf24',
     items: [
       { name: 'LangChain / RAG', level: 4 },
       { name: 'FAISS / Pinecone', level: 3 },
@@ -211,7 +238,7 @@ export const skills = [
   },
   {
     label: '// Backend & Cloud',
-    color: '#ffd166',
+    color: '#f59e0b',
     items: [
       { name: 'AWS Lambda / S3', level: 4 },
       { name: 'PostgreSQL / SQL', level: 3 },
@@ -223,7 +250,7 @@ export const skills = [
   },
   {
     label: '// Frontend',
-    color: '#ff6584',
+    color: '#c084fc',
     items: [
       { name: 'React.js', level: 5 },
       { name: 'TypeScript', level: 4 },

@@ -9,7 +9,7 @@ import styles from './Sections.module.css';
 export function About() {
   const techs = ['Python', 'PyQt5', 'SciPy', 'React.js', 'TypeScript', 'Node.js', 'LangChain', 'FAISS', 'AWS Lambda', 'PostgreSQL', 'Redux', 'MongoDB', 'Docker', 'Matplotlib', 'Gradio'];
   return (
-    <section id="about" className={styles.about}>
+    <section id="about" className={`${styles.about} ${styles.bgAlt}`}>
       <div className={styles.sw}>
         <SectionHeader num="// 01 — about" title="The engineer <em>behind</em> the code" />
         <div className={styles.aboutGrid}>
@@ -45,7 +45,7 @@ export function About() {
 // ─── Experience ───────────────────────────────────────────────────
 export function Experience() {
   return (
-    <section id="experience">
+    <section id="experience" className={styles.bgAlt}>
       <div className={styles.sw}>
         <SectionHeader num="// 02 — experience" title="Where I've <em>shipped</em>" />
         <div>
@@ -87,7 +87,10 @@ export function Projects() {
   return (
     <section id="projects" className={styles.bgAlt}>
       <div className={styles.sw}>
-        <SectionHeader num="// 04 — projects" title="Things I've <em>built</em>" />
+        <div className={styles.projSectionHead}>
+          <SectionHeader num="// 04 — projects" title="Things I've <em>built</em>" />
+          <div className={styles.yearStamp} aria-label="Year 2026">2026</div>
+        </div>
         <div className={styles.projGrid}>
           {gridProjects.map((p, i) => (
             <RevealItem key={p.name} delay={i * 0.07} className={styles[`span${p.span}`]}>
@@ -153,14 +156,15 @@ export function Skills() {
         <div className={styles.skillsWrap}>
           {skills.map((group, gi) => (
             <RevealItem key={group.label} delay={gi * 0.1}>
-              <div>
+              <div className={styles.skillGroup}>
                 <div className={styles.sgHead} style={{ color: group.color }}>{group.label}</div>
                 {group.items.map(item => (
                   <div key={item.name} className={styles.skillRow}>
                     <span className={styles.skillName}>{item.name}</span>
                     <div className={styles.dots}>
-                      {[1, 2, 3, 4, 5].map(d => (
-                        <div key={d} className={`${styles.dot} ${d <= item.level ? styles.dotFilled : ''}`}
+                      {[1,2,3,4,5].map(d => (
+                        <div key={d}
+                          className={`${styles.dot} ${d <= item.level ? styles.dotFilled : ''}`}
                           style={{ '--dot-color': group.color }} />
                       ))}
                     </div>
@@ -178,7 +182,7 @@ export function Skills() {
 // ─── Testimonials ─────────────────────────────────────────────────
 export function Testimonials() {
   return (
-    <section id="testimonials">
+    <section id="testimonials" className={styles.bgAlt}>
       <div className={styles.sw}>
         <SectionHeader num="// 07 — testimonials" title="What people <em>say</em>" />
         <div className={styles.testGrid}>

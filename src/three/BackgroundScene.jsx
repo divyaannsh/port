@@ -20,16 +20,16 @@ function Stars() {
       <bufferGeometry>
         <bufferAttribute attach="attributes-position" array={positions} count={1000} itemSize={3} />
       </bufferGeometry>
-      <pointsMaterial color="#334155" size={0.025} transparent opacity={0.8} />
+      <pointsMaterial color="#1e3a5f" size={0.025} transparent opacity={0.9} />
     </points>
   );
 }
 
 function FloatingOrbs() {
   const orbs = useMemo(() => [
-    { pos: [-5, 1, -4], color: '#6366f1', size: 1.6, sx: 0.07, sy: 0.12 },
-    { pos: [6, 2, -3], color: '#a78bfa', size: 1.0, sx: 0.1, sy: -0.08 },
-    { pos: [-2, -4, -6], color: '#60a5fa', size: 2.0, sx: 0.04, sy: 0.06 },
+    { pos: [-5, 1, -4], color: '#00e5cc', size: 1.6, sx: 0.07, sy: 0.12 },
+    { pos: [6, 2, -3],  color: '#818cf8', size: 1.0, sx: 0.1,  sy: -0.08 },
+    { pos: [-2, -4, -6],color: '#60a5fa', size: 2.0, sx: 0.04, sy: 0.06 },
   ], []);
   const refs = useRef(orbs.map(() => null));
   useFrame(({ clock }) => {
@@ -63,7 +63,7 @@ function ScrollPathLine() {
   }, [points]);
   return (
     <line geometry={geo}>
-      <lineBasicMaterial color="#6366f1" transparent opacity={0.15} linewidth={1} />
+      <lineBasicMaterial color="#00e5cc" transparent opacity={0.1} linewidth={1} />
     </line>
   );
 }
