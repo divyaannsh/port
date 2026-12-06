@@ -1,44 +1,58 @@
 /* ═══════════════════════════════════════════════════
-   GLOBAL — Glassmorphism × Neobrutalism Design System
+   GLOBAL — "Quiet Premium" design system
+   Soft ink background · editorial serif display · soothing sage/sand/periwinkle
    ═══════════════════════════════════════════════════ */
-@import url('https://fonts.googleapis.com/css2?family=Cabinet+Grotesk:wght@400;500;700;900&family=Fira+Code:wght@300;400;500&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..600&family=Fira+Code:wght@300;400;500&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
 
 :root {
   /* ── Background layers ── */
-  --bg:       #07071a;
-  --bg2:      #0b0b22;
-  --surface:  rgba(255, 255, 255, 0.04);
+  --bg:       #0b0d12;
+  --bg2:      #0f1218;
+  --surface:  rgba(255, 255, 255, 0.035);
+  --panel:    #141821;          /* solid elevated card */
 
-  /* ── Primary accent — Electric Teal ── */
-  --accent:   #00e5cc;
-  --accent-rgb: 0, 229, 204;
+  /* ── Primary accent — soft sage/mint ── */
+  --accent:   #86d9c3;
+  --accent-rgb: 134, 217, 195;
 
-  /* ── Secondary accents ── */
-  --accent2:  #f59e0b;    /* Amber gold */
-  --accent3:  #818cf8;    /* Lavender   */
-  --accent4:  #f472b6;    /* Pink       */
-  --green:    #4ade80;
+  /* ── Secondary accents (all desaturated, soothing) ── */
+  --accent2:  #e6c38f;    /* warm sand   */
+  --accent3:  #aeb2f0;    /* periwinkle  */
+  --accent4:  #e7a6b2;    /* dusty rose  */
+  --green:    #86d9c3;
 
-  /* ── Neobrutalism shadows ── */
-  --neo-teal:   4px 4px 0px rgba(0, 229, 204, 0.5);
-  --neo-amber:  4px 4px 0px rgba(245, 158, 11, 0.5);
-  --neo-strong: 6px 6px 0px var(--accent);
+  /* ── Soft elevation (replaces hard neo shadows) ── */
+  --neo-teal:   0 10px 30px rgba(var(--accent-rgb), 0.18);
+  --neo-amber:  0 10px 30px rgba(230, 195, 143, 0.18);
+  --neo-strong: 0 18px 50px rgba(0, 0, 0, 0.5);
+  --elev-1: 0 2px 10px rgba(0, 0, 0, 0.25);
+  --elev-2: 0 16px 48px rgba(0, 0, 0, 0.45);
 
   /* ── Text ── */
-  --text:   #f1f5f9;
-  --muted:  #94a3b8;
+  --text:   #e9ebef;
+  --muted:  #969ba6;
 
   /* ── Borders ── */
-  --border:       rgba(255, 255, 255, 0.08);
-  --border-teal:  rgba(0, 229, 204, 0.2);
-  --border-glass: rgba(255, 255, 255, 0.12);
+  --border:       rgba(255, 255, 255, 0.07);
+  --border-teal:  rgba(var(--accent-rgb), 0.24);
+  --border-glass: rgba(255, 255, 255, 0.1);
 
   /* ── Glass ── */
   --glass-bg:     rgba(255, 255, 255, 0.04);
-  --glass-bg-md:  rgba(255, 255, 255, 0.07);
-  --glass-bg-hi:  rgba(255, 255, 255, 0.1);
-  --glass-blur:   blur(20px);
+  --glass-bg-md:  rgba(255, 255, 255, 0.06);
+  --glass-bg-hi:  rgba(255, 255, 255, 0.09);
+  --glass-blur:   blur(22px);
   --glass-blur-sm:blur(12px);
+
+  /* ── Type ── */
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-ui:      'Space Grotesk', system-ui, sans-serif;
+  --font-mono:    'Fira Code', ui-monospace, monospace;
+
+  /* ── Rhythm ── */
+  --radius:    16px;
+  --radius-lg: 22px;
+  --section-pad: 9rem;
 }
 
 /* ── Reset ── */
@@ -49,12 +63,24 @@ html { scroll-behavior: smooth; }
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: 'Space Grotesk', 'Cabinet Grotesk', sans-serif;
+  font-family: var(--font-ui);
+  font-weight: 400;
+  line-height: 1.6;
   overflow-x: hidden;
   position: relative;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-/* ── Animated gradient bg mesh ── */
+/* ── Editorial serif for all headings (cohesive, premium) ── */
+h1, h1 *, h2, h2 *, h3 {
+  font-family: var(--font-display) !important;
+  font-weight: 400;
+  font-optical-sizing: auto;
+  letter-spacing: -0.015em;
+}
+
+/* ── Soft ambient aurora — calm, no neon grid ── */
 body::before {
   content: '';
   position: fixed;
@@ -62,35 +88,35 @@ body::before {
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 80% 50% at 20% 0%, rgba(0,229,204,0.07) 0%, transparent 60%),
-    radial-gradient(ellipse 60% 40% at 80% 100%, rgba(129,140,248,0.06) 0%, transparent 60%),
-    radial-gradient(ellipse 50% 60% at 50% 50%, rgba(245,158,11,0.03) 0%, transparent 70%);
+    radial-gradient(60% 50% at 15% -5%, rgba(var(--accent-rgb), 0.10) 0%, transparent 60%),
+    radial-gradient(55% 45% at 95% 15%, rgba(174, 178, 240, 0.08) 0%, transparent 60%),
+    radial-gradient(50% 50% at 50% 110%, rgba(230, 195, 143, 0.05) 0%, transparent 65%);
 }
 
-/* ── Subtle grid overlay ── */
+/* ── Fine film grain — the "premium" tell ── */
 body::after {
   content: '';
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image:
-    linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
-  background-size: 60px 60px;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 a { text-decoration: none; color: inherit; }
 
 /* ── Scrollbar ── */
-::-webkit-scrollbar { width: 4px; }
-::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar { width: 9px; }
+::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, var(--accent), var(--accent3));
-  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 100px;
+  border: 2px solid var(--bg);
 }
+::-webkit-scrollbar-thumb:hover { background: rgba(var(--accent-rgb), 0.5); }
 
-::selection { background: rgba(0,229,204,0.18); color: #fff; }
+::selection { background: rgba(var(--accent-rgb), 0.28); color: #fff; }
 
 /* ═══ GLASS UTILITIES ═══ */
 .glass {
@@ -100,17 +126,20 @@ a { text-decoration: none; color: inherit; }
   border: 1px solid var(--border-glass);
 }
 
-/* ═══ NEO BUTTON ═══ */
+/* ═══ SOFT BUTTON (was neo) ═══ */
 .neo-btn {
-  border: 2px solid currentColor;
-  box-shadow: 3px 3px 0 currentColor;
-  transition: box-shadow 0.15s, transform 0.15s;
+  border: 1px solid var(--border-glass);
+  box-shadow: var(--elev-1);
+  transition: box-shadow 0.25s, transform 0.25s, border-color 0.25s;
 }
 .neo-btn:hover {
-  box-shadow: 5px 5px 0 currentColor;
-  transform: translate(-1px, -1px);
+  box-shadow: var(--elev-2);
+  transform: translateY(-2px);
+  border-color: var(--border-teal);
 }
-.neo-btn:active {
-  box-shadow: 1px 1px 0 currentColor;
-  transform: translate(1px, 1px);
+.neo-btn:active { transform: translateY(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }

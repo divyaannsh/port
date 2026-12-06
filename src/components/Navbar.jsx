@@ -52,18 +52,18 @@ export default function Navbar() {
         padding: scrolled ? '1rem 2rem' : '1.5rem 4rem', 
         display: 'flex', justifyContent: 'space-between', alignItems: 'center',
         background: scrolled ? 'rgba(7,7,26,0.85)' : 'transparent',
-        borderBottom: scrolled ? '1px solid rgba(0,229,204,0.1)' : 'none',
+        borderBottom: scrolled ? '1px solid rgba(134, 217, 195,0.1)' : 'none',
         backdropFilter: scrolled ? 'blur(20px)' : 'none',
         WebkitBackdropFilter: scrolled ? 'blur(20px)' : 'none',
         transition: 'all 0.35s ease',
         boxShadow: scrolled ? '0 4px 24px rgba(0,0,0,0.4)' : 'none',
       }} className="navbar">
         {/* logo */}
-        <div style={{ fontFamily: 'Fira Code,monospace', fontSize: '0.88rem', color: '#00e5cc', letterSpacing: '-0.01em', zIndex: 101 }}>
-          <span style={{ color: 'rgba(0,229,204,0.35)' }}>~/</span>
+        <div style={{ fontFamily: 'Fira Code,monospace', fontSize: '0.88rem', color: '#86d9c3', letterSpacing: '-0.01em', zIndex: 101 }}>
+          <span style={{ color: 'rgba(134, 217, 195,0.35)' }}>~/</span>
           divyansh
-          <span style={{ color: 'rgba(0,229,204,0.35)' }}>.dev</span>
-          <span style={{ display: 'inline-block', width: 8, height: 14, background: '#00e5cc', marginLeft: 3, animation: 'blink 1s step-end infinite', verticalAlign: 'middle', boxShadow: '0 0 8px #00e5cc' }} />
+          <span style={{ color: 'rgba(134, 217, 195,0.35)' }}>.dev</span>
+          <span style={{ display: 'inline-block', width: 8, height: 14, background: '#86d9c3', marginLeft: 3, animation: 'blink 1s step-end infinite', verticalAlign: 'middle', boxShadow: '0 0 8px #86d9c3' }} />
         </div>
 
         {/* desktop links */}
@@ -72,11 +72,11 @@ export default function Navbar() {
             <a key={l.href} href={l.href}
               style={{
                 fontFamily: 'Fira Code,monospace', fontSize: '0.68rem', letterSpacing: '0.14em',
-                textTransform: 'uppercase', color: active === l.href ? '#00e5cc' : '#64748b',
+                textTransform: 'uppercase', color: active === l.href ? '#86d9c3' : '#64748b',
                 transition: 'color 0.25s', position: 'relative'
               }}
-              onMouseEnter={e => e.target.style.color = '#00e5cc'}
-              onMouseLeave={e => e.target.style.color = active === l.href ? '#00e5cc' : '#64748b'}
+              onMouseEnter={e => e.target.style.color = '#86d9c3'}
+              onMouseLeave={e => e.target.style.color = active === l.href ? '#86d9c3' : '#64748b'}
             >{l.label}</a>
           ))}
 
@@ -84,14 +84,14 @@ export default function Navbar() {
           <a href="mailto:divyanshsrivastav72@gmail.com" style={{
             padding: '0.5rem 1.2rem', fontFamily: 'Fira Code,monospace',
             fontSize: '0.68rem', letterSpacing: '0.12em', textTransform: 'uppercase',
-            color: '#07071a', background: '#00e5cc', fontWeight: 700,
+            color: '#07071a', background: '#86d9c3', fontWeight: 700,
             borderRadius: '3px',
-            border: '2px solid #00e5cc',
-            boxShadow: '3px 3px 0 rgba(0,229,204,0.35)',
+            border: '2px solid #86d9c3',
+            boxShadow: '3px 3px 0 rgba(134, 217, 195,0.35)',
             transition: 'all 0.18s',
           }}
-            onMouseEnter={e => { e.target.style.boxShadow = '5px 5px 0 rgba(0,229,204,0.45)'; e.target.style.transform = 'translate(-1px,-1px)'; }}
-            onMouseLeave={e => { e.target.style.boxShadow = '3px 3px 0 rgba(0,229,204,0.35)'; e.target.style.transform = 'none'; }}
+            onMouseEnter={e => { e.target.style.boxShadow = '5px 5px 0 rgba(134, 217, 195,0.45)'; e.target.style.transform = 'translate(-1px,-1px)'; }}
+            onMouseLeave={e => { e.target.style.boxShadow = '3px 3px 0 rgba(134, 217, 195,0.35)'; e.target.style.transform = 'none'; }}
           >Hire Me</a>
         </div>
         
@@ -107,18 +107,18 @@ export default function Navbar() {
           aria-label="Toggle menu"
         >
           <div style={{
-            width: '24px', height: '2px', background: '#00e5cc', 
+            width: '24px', height: '2px', background: '#86d9c3', 
             position: 'absolute', top: menuOpen ? '19px' : '14px', left: '8px',
             transform: menuOpen ? 'rotate(45deg)' : 'none',
             transition: 'all 0.3s ease'
           }} />
           <div style={{
-            width: '24px', height: '2px', background: '#00e5cc',
+            width: '24px', height: '2px', background: '#86d9c3',
             position: 'absolute', top: '19px', left: '8px',
             opacity: menuOpen ? 0 : 1, transition: 'all 0.3s ease'
           }} />
           <div style={{
-            width: '24px', height: '2px', background: '#00e5cc',
+            width: '24px', height: '2px', background: '#86d9c3',
             position: 'absolute', top: menuOpen ? '19px' : '24px', left: '8px',
             transform: menuOpen ? 'rotate(-45deg)' : 'none',
             transition: 'all 0.3s ease'
@@ -142,14 +142,14 @@ export default function Navbar() {
             onClick={() => setMenuOpen(false)}
             style={{
               fontFamily: 'Fira Code,monospace', fontSize: '1.2rem', letterSpacing: '0.14em',
-              textTransform: 'uppercase', color: active === l.href ? '#00e5cc' : '#f1f5f9',
+              textTransform: 'uppercase', color: active === l.href ? '#86d9c3' : '#f1f5f9',
               transition: 'all 0.3s', position: 'relative',
               transform: menuOpen ? 'translateY(0)' : 'translateY(20px)',
               opacity: menuOpen ? 1 : 0,
               transitionDelay: menuOpen ? `${0.1 + i * 0.05}s` : '0s'
             }}
           >
-            {active === l.href && <span style={{ color: '#00e5cc', marginRight: '10px' }}>&gt;</span>}
+            {active === l.href && <span style={{ color: '#86d9c3', marginRight: '10px' }}>&gt;</span>}
             {l.label}
           </a>
         ))}
@@ -159,9 +159,9 @@ export default function Navbar() {
           style={{
             marginTop: '2rem', padding: '1rem 2.5rem', fontFamily: 'Fira Code,monospace',
             fontSize: '1rem', letterSpacing: '0.12em', textTransform: 'uppercase',
-            color: '#07071a', background: '#00e5cc', fontWeight: 700,
-            border: '2px solid #00e5cc',
-            boxShadow: '4px 4px 0 rgba(0,229,204,0.35)',
+            color: '#07071a', background: '#86d9c3', fontWeight: 700,
+            border: '2px solid #86d9c3',
+            boxShadow: '4px 4px 0 rgba(134, 217, 195,0.35)',
             borderRadius: '3px',
             transform: menuOpen ? 'translateY(0)' : 'translateY(20px)',
             opacity: menuOpen ? 1 : 0, transition: 'all 0.3s',

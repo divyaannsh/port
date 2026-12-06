@@ -1,38 +1,100 @@
 // src/components/Sections.jsx
 // All portfolio sections bundled
-import { useRef, useEffect } from 'react';
+import { useRef, useEffect, useState } from 'react';
 import { SectionHeader, RevealItem } from './Section';
-import { experience, projects, hackathons, skills, testimonials } from '../data/portfolio';
+import ProjectCarousel from './ProjectCarousel';
+import FeaturedWork from './FeaturedWork';
+import ConceptReel from './ConceptReel';
+import { experience, projects, hackathons, skills, testimonials, caseStudies, profile } from '../data/portfolio';
 import styles from './Sections.module.css';
+
+// Initials from a name, e.g. "Gagan Arora" → "GA".
+const initials = (name) => name.trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+
+// Count up a number when it scrolls into view (no deps).
+function CountUp({ end, suffix = '', dur = 1400 }) {
+  const ref = useRef(null);
+  const [val, setVal] = useState(0);
+  useEffect(() => {
+    const el = ref.current; if (!el) return;
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return; io.disconnect();
+      const t0 = performance.now();
+      const tick = (t) => {
+        const p = Math.min(1, (t - t0) / dur);
+        setVal(Math.round(end * (1 - Math.pow(1 - p, 3))));
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }, { threshold: 0.4 });
+    io.observe(el); return () => io.disconnect();
+  }, [end, dur]);
+  return <span ref={ref}>{val.toLocaleString('en-IN')}{suffix}</span>;
+}
 
 // ─── About ────────────────────────────────────────────────────────
 export function About() {
-  const techs = ['Python', 'PyQt5', 'SciPy', 'React.js', 'TypeScript', 'Node.js', 'LangChain', 'FAISS', 'AWS Lambda', 'PostgreSQL', 'Redux', 'MongoDB', 'Docker', 'Matplotlib', 'Gradio'];
+  const techs = ['Python', 'PyQt5', 'SciPy', 'React', 'TypeScript', 'Node.js', 'FastAPI', 'LangGraph', 'LangChain', 'FAISS', 'AWS', 'IoT Core', 'PostgreSQL', 'Docker', 'PyTorch'];
+  const focus = [
+    { k: 'Clinical Software', d: '12-lead ECG, CPAP telemetry, PyQt5 desktop, HL7 & IEC 62304' },
+    { k: 'Signal Processing', d: 'QRS detection, filtering, rPPG, noise + artifact handling' },
+    { k: 'Applied AI', d: 'RAG, multi-agent pipelines, grounding checks, text-to-SQL' },
+    { k: 'Full-Stack & Cloud', d: 'React, Node, FastAPI, AWS Lambda / IoT Core / S3' },
+  ];
+  const counters = [
+    { n: 130, s: 'K', l: 'Lines owned' },
+    { n: 60, s: '+', l: 'Arrhythmia types' },
+    { n: 113395, s: '', l: 'ECGs validated' },
+    { n: 3, s: '', l: 'Products shipped' },
+  ];
   return (
     <section id="about" className={`${styles.about} ${styles.bgAlt}`}>
       <div className={styles.sw}>
         <SectionHeader num="// 01 — about" title="The engineer <em>behind</em> the code" />
         <div className={styles.aboutGrid}>
           <RevealItem>
-            <div className={styles.aboutText}>
-              <p>I'm a <strong>Clinical Software Engineer</strong> specializing in medical-grade signal processing and diagnostic software.</p>
-              <p>At Deckmount Electronics, I architected <span className={styles.hl}>CardioX</span> — a 12-lead ECG monitoring system deployed in 3 hospitals, serving 500+ patients daily. Built end-to-end in ~55 days: Pan-Tompkins QRS detection, 15+ arrhythmia detection, PQRST delineation, HRV analysis, Holter monitoring, and a hardware-bound AWS license system.</p>
-              <p>I write production Python at the intersection of <strong>signal processing, PyQt5 desktop applications, and clinical standards</strong> (IEC 62304, GE/Philips measurement protocols, ESC/NASPE HRV Task Force 1996).</p>
-              <p>Outside medical software — RAG pipelines, voice bots, and full-stack SaaS. But my core is clinical.</p>
-              <p>B.Tech IT · <strong>Inderprastha Engineering College</strong> · 8.1 GPA.</p>
+            <div className={styles.portrait}>
+              <div className={styles.portraitImgWrap}>
+                <img src={profile.photo} alt="Divyansh Srivastava" className={styles.portraitImg} loading="lazy" />
+                <span className={styles.portraitRing} aria-hidden="true" />
+              </div>
+              <div className={styles.portraitName}>{profile.name}</div>
+              <div className={styles.portraitRole}>Software Engineer · Clinical + AI</div>
+              <div className={styles.portraitStatus}><span className={styles.pulse} /> Open to roles &amp; freelance</div>
+              <div className={styles.portraitLinks}>
+                <a href={`tel:${profile.phone}`} aria-label="Call">Call</a>
+                <a href={`https://wa.me/${profile.whatsapp}`} target="_blank" rel="noreferrer">WhatsApp</a>
+                <a href={profile.resume} download>Résumé</a>
+              </div>
             </div>
           </RevealItem>
-          <RevealItem delay={0.15}>
-            <div className={styles.aboutCard}>
-              <div className={styles.cardTitle}>// Tech I work with</div>
+          <RevealItem delay={0.12}>
+            <div className={styles.aboutText}>
+              <p>I build software where mistakes are expensive — <strong>medical devices, ECG interpretation and clinical workflows</strong> — and I like problems that sit between hardware, signal and UI.</p>
+              <p>At <span className={styles.hl}>Deckmount Electronics</span> I'm the primary developer across a medical-device line: <strong>CardioX</strong> (12-lead ECG platform, 585/779 commits on a 130K-line app, 60+ arrhythmia types, validated on 113,395 ECGs), <strong>ResproX</strong> (CPAP telemetry portal over AWS IoT Core) and <strong>Muster</strong> (zero-knowledge attendance &amp; payroll).</p>
+              <p>Before that, <span className={styles.hl}>Zidio Development</span> (React/TypeScript products, real-time APIs) and <span className={styles.hl}>Ingelt Marketing</span> (responsive, animated front-ends). Outside work: RAG pipelines, multi-agent AI and full-stack SaaS.</p>
+              <p className={styles.aboutEdu}>B.Tech, Information Technology · <strong>Inderprastha Engineering College</strong> · 8.1 GPA</p>
+
+              <div className={styles.focusGrid}>
+                {focus.map(f => (
+                  <div key={f.k} className={styles.focusItem}>
+                    <div className={styles.focusK}>{f.k}</div>
+                    <div className={styles.focusD}>{f.d}</div>
+                  </div>
+                ))}
+              </div>
+
+              <div className={styles.counters}>
+                {counters.map(c => (
+                  <div key={c.l} className={styles.counter}>
+                    <div className={styles.counterNum}><CountUp end={c.n} suffix={c.s} /></div>
+                    <div className={styles.counterLbl}>{c.l}</div>
+                  </div>
+                ))}
+              </div>
+
               <div className={styles.tags}>
                 {techs.map(t => <span key={t} className={styles.tag}>{t}</span>)}
-              </div>
-              <div className={styles.aboutMeta}>
-                <div className={styles.metaRow}><span className={styles.metaKey}>Location</span><span className={styles.metaVal}>Delhi NCR, India</span></div>
-                <div className={styles.metaRow}><span className={styles.metaKey}>Email</span><span className={styles.metaVal}>divyanshsrivastav72@gmail.com</span></div>
-                <div className={styles.metaRow}><span className={styles.metaKey}>Phone</span><span className={styles.metaVal}>+91 9560350477</span></div>
-                <div className={styles.metaRow}><span className={styles.metaKey}>Status</span><span className={styles.metaVal} style={{ color: '#4ade80' }}>Open to Opportunities</span></div>
               </div>
             </div>
           </RevealItem>
@@ -58,11 +120,23 @@ export function Experience() {
                   <div className={styles.expRole}>{e.role}</div>
                   <div className={styles.expDesc}>{e.desc}</div>
                   {e.highlights && e.highlights.length > 0 && (
-                    <ul className={styles.expHighlights}>
-                      {e.highlights.map(h => (
-                        <li key={h} className={styles.expHighlight}>{h}</li>
-                      ))}
-                    </ul>
+                    <>
+                      <ul className={styles.expHighlights}>
+                        {e.highlights.slice(0, 4).map(h => (
+                          <li key={h} className={styles.expHighlight}>{h}</li>
+                        ))}
+                      </ul>
+                      {e.highlights.length > 4 && (
+                        <details className={styles.expMore}>
+                          <summary>Show all {e.highlights.length} technical details</summary>
+                          <ul className={styles.expHighlights}>
+                            {e.highlights.slice(4).map(h => (
+                              <li key={h} className={styles.expHighlight}>{h}</li>
+                            ))}
+                          </ul>
+                        </details>
+                      )}
+                    </>
                   )}
                 </div>
                 <div className={styles.expImpact}>
@@ -82,38 +156,25 @@ export function Experience() {
 
 // ─── Projects ─────────────────────────────────────────────────────
 export function Projects() {
-  // Filter out the CardioX featured project (span 12) from the grid — it has its own section
-  const gridProjects = projects.filter(p => !p.isFeatured);
+  // Case studies get the deep treatment; everything else rides the carousel (no duplicates).
+  const featured = new Set(['CardioX', 'TrueSkin', 'TriageFlow']);
+  const moreProjects = projects.filter(p => !p.isFeatured && ![...featured].some(f => p.name.startsWith(f)));
   return (
     <section id="projects" className={styles.bgAlt}>
       <div className={styles.sw}>
         <div className={styles.projSectionHead}>
-          <SectionHeader num="// 04 — projects" title="Things I've <em>built</em>" />
+          <SectionHeader num="// 03 — projects" title="Things I've <em>built</em>" />
           <div className={styles.yearStamp} aria-label="Year 2026">2026</div>
         </div>
-        <div className={styles.projGrid}>
-          {gridProjects.map((p, i) => (
-            <RevealItem key={p.name} delay={i * 0.07} className={styles[`span${p.span}`]}>
-              <div className={styles.projCard} style={{ '--card-accent': p.accent }}>
-                <div className={styles.projCat}>
-                  <span className={styles.projCatSlash}>//</span> {p.cat}
-                </div>
-                <div className={styles.projName}>{p.name}</div>
-                <div className={styles.projDesc}>{p.desc}</div>
-                <div className={styles.projStack}>
-                  {p.stack.map(s => <span key={s} className={styles.pill}>{s}</span>)}
-                </div>
-                <a
-                  href={p.link}
-                  target={p.link !== '#' ? '_blank' : undefined}
-                  rel="noreferrer"
-                  className={styles.projLink}
-                >
-                  {p.isLive ? 'Live Demo ↗' : 'View Project ↗'}
-                </a>
-              </div>
-            </RevealItem>
-          ))}
+        <FeaturedWork items={caseStudies} />
+      </div>
+      {/* full-bleed immersive carousel band */}
+      <div id="more" className={styles.moreBand}>
+        <div className={styles.moreBandInner}>
+          <RevealItem>
+            <h3 className={styles.moreHead}>More projects <span>drag, swipe or use ← →</span></h3>
+          </RevealItem>
+          <ProjectCarousel projects={moreProjects} />
         </div>
       </div>
     </section>
@@ -125,7 +186,7 @@ export function Hackathons() {
   return (
     <section id="hackathons">
       <div className={styles.sw}>
-        <SectionHeader num="// 05 — hackathons" title="Building under <em>pressure</em>">
+        <SectionHeader num="// 04 — hackathons" title="Building under <em>pressure</em>">
           48–72 hours. No sleep. Just motivation, caffeine, and a laptop. Three competitions that shaped how I think under pressure.
         </SectionHeader>
         <div className={styles.hackGrid}>
@@ -152,24 +213,18 @@ export function Skills() {
   return (
     <section id="skills" className={styles.bgAlt}>
       <div className={styles.sw}>
-        <SectionHeader num="// 06 — skills" title="My <em>arsenal</em>" />
+        <SectionHeader num="// 05 — skills" title="My <em>arsenal</em>" />
         <div className={styles.skillsWrap}>
           {skills.map((group, gi) => (
             <RevealItem key={group.label} delay={gi * 0.1}>
-              <div className={styles.skillGroup}>
+              <div className={styles.skillGroup} style={{ '--sg-color': group.color }}>
                 <div className={styles.sgHead} style={{ color: group.color }}>{group.label}</div>
-                {group.items.map(item => (
-                  <div key={item.name} className={styles.skillRow}>
-                    <span className={styles.skillName}>{item.name}</span>
-                    <div className={styles.dots}>
-                      {[1,2,3,4,5].map(d => (
-                        <div key={d}
-                          className={`${styles.dot} ${d <= item.level ? styles.dotFilled : ''}`}
-                          style={{ '--dot-color': group.color }} />
-                      ))}
-                    </div>
-                  </div>
-                ))}
+                {/* plain chips: self-rated dots read as guesswork to recruiters */}
+                <div className={styles.skillChips}>
+                  {group.items.map(item => (
+                    <span key={item.name} className={styles.skillChip} style={{ '--dot-color': group.color }}>{item.name}</span>
+                  ))}
+                </div>
               </div>
             </RevealItem>
           ))}
@@ -184,19 +239,69 @@ export function Testimonials() {
   return (
     <section id="testimonials" className={styles.bgAlt}>
       <div className={styles.sw}>
-        <SectionHeader num="// 07 — testimonials" title="What people <em>say</em>" />
+        <SectionHeader num="// 06 — testimonials" title="What people <em>say</em>" />
         <div className={styles.testGrid}>
           {testimonials.map((t, i) => (
             <RevealItem key={t.author} delay={i * 0.1}>
               <div className={styles.testCard}>
-                <div className={styles.testQuote}>"</div>
+                <div className={styles.testQuote}>&ldquo;</div>
                 <p className={styles.testText}>{t.text}</p>
-                <div className={styles.testAuthor}>{t.author}</div>
-                <div className={styles.testRole}>{t.role}</div>
+                <div className={styles.testFoot}>
+                  <div className={styles.testAv} aria-hidden="true">{initials(t.author)}</div>
+                  <div>
+                    <div className={styles.testAuthor}>{t.author}</div>
+                    <div className={styles.testRole}>{t.role}</div>
+                  </div>
+                </div>
               </div>
             </RevealItem>
           ))}
         </div>
+      </div>
+    </section>
+  );
+}
+
+// ─── Demo reel ─────────────────────────────────────────────────────
+// Paste a YouTube/Loom URL or a /public file path into profile.demoVideo.
+function ytId(url) {
+  const m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/);
+  return m ? m[1] : null;
+}
+export function DemoReel() {
+  const src = profile.demoVideo;
+  const yt = src ? ytId(src) : null;
+  const isFile = src && /\.(mp4|webm|mov)$/i.test(src);
+  return (
+    <section id="demo" className={styles.bgAlt}>
+      <div className={styles.sw}>
+        <SectionHeader num="// 07 — demo" title="See it <em>in motion</em>">
+          A short walkthrough of the clinical software and AI work — the kind of detail a screenshot can&rsquo;t show.
+        </SectionHeader>
+        <RevealItem>
+          <div className={styles.demoFrame}>
+            {yt && (
+              <iframe
+                className={styles.demoMedia}
+                src={`https://www.youtube.com/embed/${yt}`}
+                title="Demo walkthrough"
+                frameBorder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              />
+            )}
+            {isFile && (
+              <video className={styles.demoMedia} controls playsInline preload="metadata">
+                <source src={src} />
+              </video>
+            )}
+            {!yt && !isFile && <ConceptReel />}
+          </div>
+          <div className={styles.demoCta}>
+            <a href="https://sleep-458w.onrender.com" target="_blank" rel="noreferrer" className={styles.btnPrimary}>▶ Try the live TrueSkin demo</a>
+            <span className={styles.demoCtaNote}>Animated concept reel · real product footage coming soon</span>
+          </div>
+        </RevealItem>
       </div>
     </section>
   );
@@ -218,11 +323,16 @@ export function Contact() {
             Let's make something people remember.
           </p>
           <div className={styles.contactLinks}>
-            <a href="mailto:divyanshsrivastav72@gmail.com" className={styles.btnPrimary}>✉ Email Me</a>
-            <a href="https://www.linkedin.com/in/divyansh-srivastav-a00127221/" target="_blank" rel="noreferrer" className={styles.btnGhost}>↗ LinkedIn</a>
-            <a href="https://github.com/divyaannsh" target="_blank" rel="noreferrer" className={styles.btnGhost}>⌥ GitHub</a>
+            <a href={`mailto:${profile.email}`} className={styles.btnPrimary}>✉ Email Me</a>
+            <a href={`tel:${profile.phone}`} className={styles.btnGhost}>📞 Call</a>
+            <a href={`https://wa.me/${profile.whatsapp}`} target="_blank" rel="noreferrer" className={styles.btnGhost}>💬 WhatsApp</a>
+            <a href={profile.resume} download className={styles.btnGhost}>↓ Résumé</a>
           </div>
-          <div className={styles.contactInfo}>divyanshsrivastav72@gmail.com · +91 9560350477 · Delhi NCR, India</div>
+          <div className={styles.contactLinks} style={{ marginTop: '1rem' }}>
+            <a href={profile.linkedin} target="_blank" rel="noreferrer" className={styles.btnGhost}>↗ LinkedIn</a>
+            <a href={profile.github} target="_blank" rel="noreferrer" className={styles.btnGhost}>⌥ GitHub</a>
+          </div>
+          <div className={styles.contactInfo}>{profile.email} · {profile.phoneDisplay} · {profile.location}</div>
         </RevealItem>
       </div>
     </section>

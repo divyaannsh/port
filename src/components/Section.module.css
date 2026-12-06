@@ -19,9 +19,9 @@
   text-transform: uppercase;
   margin-bottom: 1.2rem;
   padding: 0.3rem 0.8rem;
-  background: rgba(0, 229, 204, 0.06);
-  border: 1px solid rgba(0, 229, 204, 0.25);
-  box-shadow: 2px 2px 0 rgba(0, 229, 204, 0.35);
+  background: rgba(134, 217, 195, 0.06);
+  border: 1px solid rgba(134, 217, 195, 0.25);
+  box-shadow: 2px 2px 0 rgba(134, 217, 195, 0.35);
   width: fit-content;
 }
 
@@ -64,7 +64,7 @@
   left: 0; right: 0;
   height: 3px;
   background: linear-gradient(90deg, var(--accent), var(--accent3));
-  box-shadow: 0 2px 8px rgba(0, 229, 204, 0.4);
+  box-shadow: 0 2px 8px rgba(134, 217, 195, 0.4);
 }
 
 .sub {

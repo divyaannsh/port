@@ -3,60 +3,85 @@
 export const experience = [
   {
     company: 'Deckmount Electronics',
-    role: 'Clinical Software Engineer',
-    period: 'May 2024 — Present',
+    role: 'Software Developer',
+    period: 'May 2025 — Present',
     location: 'Gurgaon, India',
-    impact: { num: '40%', label: 'Latency Cut' },
-    desc: 'Led end-to-end development of CardioX, a production 12-lead ECG monitoring system deployed to 3 hospital partners (500+ daily patients).',
+    impact: { num: '130K', label: 'Lines Owned' },
+    desc: 'Primary developer across a medical-device product line — ECG, CPAP telemetry, and internal platforms. Shipped CardioX, ResproX and Muster end to end.',
+    tags: ['CardioX', 'ResproX', 'Muster', 'Licensing backend'],
     highlights: [
-      'Implemented Pan-Tompkins QRS detection with 4-level adaptive thresholding, 160 ms refractory period, and search-back deduplication',
-      'Gold-standard baseline wander removal (200 ms + 600 ms median windows)',
-      'Zero-phase Butterworth filter chain (DC → notch 50/60 Hz → QRS bandpass 5–15 Hz)',
-      'Hardware ADC calibration from known-amplitude test signals',
-      'PQRST delineation: PR, QRS, QT, QTc (Bazett + Fridericia), ST level at J+80 ms',
-      '15+ arrhythmia types: AF, Atrial Flutter, VT, RBBB, LBBB, PVC, PAC, ST elevation/depression, Hyperkalemia, Pacemaker',
-      'Validated on MIT-BIH Arrhythmia Dataset (299 records)',
-      'HRV: SDNN, RMSSD, pNN50, Lomb-Scargle PSD, Poincaré SD1/SD2, ApEn',
-      '5 clinical PDF report layouts (25 mm/s, 10 mm/mV — GE/Philips standard)',
-      'Hardware-bound license: SHA-256 (MAC + CPU + hostname) → 5 AWS Lambda functions',
-      'IEC 62304 compliance maintained across ~50,000 lines, 10 modules'
+      'CardioX — 12-lead ECG desktop platform (Python, PyQt5, SciPy): primary contributor, 585 of 779 commits to a 130K-line app — serial acquisition, filtering, rendering, PDF/HL7 reports and offline-first S3 sync',
+      'Built a rule-based interpretation engine detecting 60+ arrhythmia / incident types, validated on 113,395 labelled ECGs — agreement with GE 12SL on PTB-XL: HR 99.0%, QRS 97.3%, QTc 96.4%',
+      'Traced 50 Hz noise to hardware sample slips invisible to the packet counter; 12-lead slip detection cut residual mains noise ~10x at 2.6 ms/frame',
+      'Closed 4 concurrency races and moved serial recovery off the GUI thread',
+      'Licensing backend (Node.js, AWS Lambda, RDS): transactional seat caps, rate limits, RS256-signed tokens, PC-fingerprint binding, AES-256-GCM encrypted logs',
+      'ResproX — CPAP telemetry portal (React, Cognito, IoT Core, PostgreSQL): sole developer; live device status, therapy-settings push over MQTT with ACK/retry, 70-byte FULL-SYNC packet decoder',
+      'Muster — attendance, leave & payroll portal: sole developer; zero-knowledge AES-256-GCM data model, OTP sign-in, manager approvals via signed email links, Form 15/16 statutory reports',
+      'IEC 62304-aware delivery across the ECG platform',
     ],
   },
   {
     company: 'Zidio Development',
-    role: 'Web Developer',
+    role: 'Software Developer — Frontend & API',
     period: 'Jun 2024 — Dec 2024',
     location: 'Remote',
-    impact: { num: '50%', label: 'Engagement Up' },
-    desc: 'Integrated RESTful APIs with JWT auth and real-time WebSocket streaming, increasing throughput by 40% and reducing API response time by 20% for 10,000+ MAU. Built 10+ reusable React.js components with Redux Toolkit and TypeScript, boosting user engagement by 50% and cutting bug reports by 30%. Optimized bundle size by 30% via lazy loading, code splitting, and memoization — achieving 90+ Google Lighthouse scores.',
-    highlights: [],
+    impact: { num: '90+', label: 'Lighthouse' },
+    desc: 'Built React/TypeScript product workflows with real-time data and secure auth.',
+    tags: ['React', 'TypeScript', 'WebSockets', 'Redux'],
+    highlights: [
+      'Integrated REST APIs, JWT auth and WebSockets into React/TypeScript workflows',
+      'Redux Toolkit state with lazy loading and code splitting for faster loads',
+      'Built reusable component libraries used across multiple product screens',
+    ],
   },
   {
     company: 'Ingelt Marketing',
     role: 'Frontend Developer',
     period: 'Feb 2024 — Apr 2024',
     location: 'Remote',
-    impact: { num: '30%', label: 'Load Time Cut' },
-    desc: 'Developed responsive UIs with ReactJS and Tailwind CSS. Implemented interactive components and animations. Applied lazy loading and efficient state management best practices across the platform.',
-    highlights: [],
+    impact: { num: '30%', label: 'Faster Loads' },
+    desc: 'Shipped responsive, animated marketing UIs with React and Tailwind.',
+    tags: ['React', 'Tailwind', 'Animations'],
+    highlights: [
+      'Built responsive UIs with React and Tailwind CSS',
+      'Implemented interactive components and scroll animations',
+      'Applied lazy loading and clean state management across the platform',
+    ],
   },
 ];
+
+// Single source of truth for contact + the action buttons.
+export const profile = {
+  name: 'Divyansh Srivastava',
+  title: 'Software Engineer — Clinical Software, Signal Processing & Applied AI',
+  photo: '/divyansh.jpg',
+  resume: '/Divyansh_Srivastava_Resume.pdf',
+  phone: '+919560350477',
+  phoneDisplay: '+91 95603 50477',
+  whatsapp: '919560350477',
+  email: 'divyanshsrivastav72@gmail.com',
+  location: 'Delhi NCR, India',
+  github: 'https://github.com/divyaannsh',
+  linkedin: 'https://www.linkedin.com/in/divyansh-srivastava',
+  // Optional: paste a YouTube/Loom link OR a file in /public (e.g. '/demo.mp4') to show a reel.
+  demoVideo: '',
+};
 
 export const projects = [
   {
     name: 'CardioX ECG Monitor',
     cat: 'Medical-Grade Clinical Software',
-    desc: 'Production · IEC 62304 Compliant · 3 Hospital Deployments\nProduction 12-lead ECG monitoring system shipped to 3 hospitals. 10 modules, ~50,000 lines: real-time Pan-Tompkins QRS detection, 15+ arrhythmia classification, PQRST delineation, HRV analysis, Holter 24h monitoring, 5 clinical PDF layouts, 12-lead synthesis via Einthoven\'s Law, and AWS Lambda license auth with hardware binding.',
+    desc: 'Production · IEC 62304 Compliant · 3 Hospital Deployments\nProduction 12-lead ECG monitoring system shipped to 3 hospitals. 130K-line app (585 of 779 commits): real-time Pan-Tompkins QRS detection, 60+ arrhythmia / incident type classification, PQRST delineation, HRV analysis, Holter 24h monitoring, 5 clinical PDF layouts, 12-lead synthesis via Einthoven\'s Law, and AWS Lambda license auth with hardware binding.',
     stack: ['Python', 'PyQt5', 'SciPy', 'AWS Lambda', 'PostgreSQL', 'Matplotlib'],
     link: '#',
     span: 12,
-    accent: '#00e5cc',
+    accent: '#86d9c3',
     isFeatured: true,
     badge: '🏥 Production · 3 Hospitals · 500+ Daily Patients',
     stats: [
       { num: '10', label: 'Modules' },
-      { num: '50k+', label: 'Lines' },
-      { num: '15+', label: 'Arrhythmias' },
+      { num: '130K', label: 'Lines' },
+      { num: '60+', label: 'Arrhythmia types' },
       { num: '5', label: 'PDF Layouts' },
     ],
   },
@@ -67,7 +92,7 @@ export const projects = [
     stack: ['Python', 'LangChain', 'FAISS', 'Groq Whisper', 'LLaMA3', 'Gradio'],
     link: 'https://github.com/divyaannsh/voicebotllm',
     span: 7,
-    accent: '#00e5cc',
+    accent: '#86d9c3',
   },
   {
     name: 'TriageFlow 🏥',
@@ -76,7 +101,7 @@ export const projects = [
     stack: ['LangGraph', 'Groq', 'LLaMA3', 'Gradio', 'Python', 'difflib'],
     link: 'https://github.com/divyaannsh/triage',
     span: 5,
-    accent: '#818cf8',
+    accent: '#aeb2f0',
     badge: '🩺 5-Agent Pipeline · Grounding Audited',
   },
   {
@@ -86,7 +111,7 @@ export const projects = [
     stack: ['PyTorch', 'EfficientNet', 'MediaPipe', 'FastAPI', 'React 19', 'Supabase', 'Twilio', 'Docker'],
     link: 'https://sleep-458w.onrender.com',
     span: 12,
-    accent: '#00e5cc',
+    accent: '#86d9c3',
     isLive: true,
     badge: '🏥 Live · 3 Clinical Modules · EfficientNet + rPPG + STOP-BANG',
     stats: [
@@ -103,7 +128,7 @@ export const projects = [
     stack: ['TypeScript', 'React', 'Node.js', 'SQLite', 'JWT', 'Railway'],
     link: 'https://smartflow-frontend-44hm.vercel.app/',
     span: 5,
-    accent: '#f59e0b',
+    accent: '#e6c38f',
     isLive: true,
   },
   {
@@ -113,7 +138,7 @@ export const projects = [
     stack: ['LaBSE', 'FAISS', 'LangChain', 'Gradio', 'scikit-learn'],
     link: 'https://github.com/divyaannsh/Multi-Lingual-Product-Review-Analyzer-Multilingual-RAG-',
     span: 6,
-    accent: '#818cf8',
+    accent: '#aeb2f0',
   },
   {
     name: 'Object Detection App',
@@ -122,7 +147,7 @@ export const projects = [
     stack: ['TensorFlow', 'Python', 'OpenCV', 'React'],
     link: 'https://github.com/divyaannsh/Objectify',
     span: 6,
-    accent: '#fbbf24',
+    accent: '#e6c38f',
   },
   {
     name: 'Farmer Dashboard',
@@ -131,7 +156,7 @@ export const projects = [
     stack: ['React.js', 'Tailwind', 'Node.js', 'Vercel'],
     link: 'https://github.com/divyaannsh/Farmer-dashboard',
     span: 12,
-    accent: '#4ade80',
+    accent: '#86d9c3',
     isLive: true,
   },
   {
@@ -141,7 +166,7 @@ export const projects = [
     stack: ['React.js', 'MongoDB', 'Stripe', 'Chart.js', 'Redux'],
     link: 'https://github.com/divyaannsh/Sociapa',
     span: 6,
-    accent: '#f472b6',
+    accent: '#e7a6b2',
   },
   {
     name: 'Blinkit Sales Dashboard',
@@ -150,7 +175,7 @@ export const projects = [
     stack: ['Python', 'Plotly', 'Pandas', 'Dash', 'NumPy'],
     link: 'https://github.com/divyaannsh/Blinkit-Dashboard',
     span: 6,
-    accent: '#fbbf24',
+    accent: '#e6c38f',
   },
   {
     name: 'AtlasBazaar',
@@ -159,7 +184,7 @@ export const projects = [
     stack: ['React.js', 'Redux Toolkit', 'Tailwind CSS', 'Node.js'],
     link: 'https://github.com/divyaannsh/E-commerce',
     span: 4,
-    accent: '#f472b6',
+    accent: '#e7a6b2',
   },
   {
     name: 'Luxor',
@@ -168,7 +193,7 @@ export const projects = [
     stack: ['React.js', 'Framer Motion', 'CSS Modules'],
     link: 'https://github.com/divyaannsh/luxor',
     span: 4,
-    accent: '#fbbf24',
+    accent: '#e6c38f',
     isLive: true,
   },
   {
@@ -178,7 +203,7 @@ export const projects = [
     stack: ['React.js', 'Framer Motion', 'Locomotive Scroll'],
     link: 'https://github.com/divyaannsh/OchiFramer',
     span: 4,
-    accent: '#818cf8',
+    accent: '#aeb2f0',
   },
 ];
 
@@ -191,7 +216,7 @@ export const hackathons = [
     period: 'January 2024',
     badge: '🏆 Organizer · 100+ Participants',
     desc: 'Orchestrated the Hack Crack hackathon at college, attracting 100+ participants and driving innovative tech projects. Managed end-to-end coordination — from problem statement curation to judging panel, team registrations, and live event management.',
-    color: '#e85520',
+    color: '#86d9c3',
   },
   {
     name: 'Sainya Ranakshetram 2.0',
@@ -199,7 +224,7 @@ export const hackathons = [
     period: 'Oct 2022 — Jan 2023',
     badge: '⚔️ Level 3 Qualified',
     desc: "Qualified for Level 3 of this prestigious national defense cybersecurity challenge. Demonstrated expertise in ethical hacking, secure software development, and real-world defense cybersecurity strategies competing alongside India's best security engineers.",
-    color: '#fbbf24',
+    color: '#aeb2f0',
   },
   {
     name: 'IBM Hack Challenge',
@@ -207,14 +232,14 @@ export const hackathons = [
     period: 'Jul — Aug 2023',
     badge: '⚡ EV Infrastructure',
     desc: "EV Charging Infrastructure — built a system leveraging the Alternative Fueling Station Locator to guide electric vehicles to available charging points in real-time, tackling India's critical green energy challenge.",
-    color: '#f59e0b',
+    color: '#e6c38f',
   },
 ];
 
 export const skills = [
   {
     label: '// Clinical & Signal Processing',
-    color: '#e85520',
+    color: '#86d9c3',
     items: [
       { name: 'Python · PyQt5', level: 5 },
       { name: 'SciPy / Matplotlib', level: 4 },
@@ -226,7 +251,7 @@ export const skills = [
   },
   {
     label: '// AI / Data',
-    color: '#fbbf24',
+    color: '#e6c38f',
     items: [
       { name: 'LangChain / RAG', level: 4 },
       { name: 'FAISS / Pinecone', level: 3 },
@@ -238,7 +263,7 @@ export const skills = [
   },
   {
     label: '// Backend & Cloud',
-    color: '#f59e0b',
+    color: '#aeb2f0',
     items: [
       { name: 'AWS Lambda / S3', level: 4 },
       { name: 'PostgreSQL / SQL', level: 3 },
@@ -250,7 +275,7 @@ export const skills = [
   },
   {
     label: '// Frontend',
-    color: '#c084fc',
+    color: '#e7a6b2',
     items: [
       { name: 'React.js', level: 5 },
       { name: 'TypeScript', level: 4 },
@@ -277,5 +302,60 @@ export const testimonials = [
     text: 'Divyansh was hired to create a corporate identity for us, and we were very pleased with his work. He is highly experienced and attentive to client needs.',
     author: 'David',
     role: '// Corporate Client — 20 June, 2022',
+  },
+];
+
+// Featured case studies: problem → what was built → result. Numbers match the current resume.
+export const caseStudies = [
+  {
+    name: 'CardioX',
+    cat: '12-lead ECG platform · Deckmount Electronics',
+    accent: '#86d9c3',
+    summary: 'Desktop ECG platform that acquires, filters, interprets and reports 12-lead ECGs.',
+    problem: 'Automatic ECG interpretation has to agree with reference systems clinicians already trust, on affordable hardware, without dropping a sample.',
+    built: 'Primary contributor (585 of 779 commits) to a 130K-line Python/PyQt5 app: serial acquisition, filtering, rendering, PDF/HL7 reports and offline-first S3 sync, plus a rule-based interpretation engine detecting 60+ arrhythmia and incident types.',
+    hard: 'Traced residual 50 Hz noise to hardware sample slips the packet counter could not see. Slip detection across 12 leads cut mains noise ~10x at 2.6 ms per frame.',
+    metrics: [
+      { num: '113,395', label: 'ECGs validated' },
+      { num: '99.0%', label: 'HR agreement vs GE 12SL' },
+      { num: '96.4%', label: 'QTc agreement' },
+    ],
+    stack: ['Python', 'PyQt5', 'SciPy', 'AWS S3', 'HL7'],
+    link: null,
+    linkNote: 'Proprietary · built at Deckmount',
+  },
+  {
+    name: 'TrueSkin',
+    cat: 'Camera health pre-screening · Live',
+    accent: '#aeb2f0',
+    summary: 'A 5-minute webcam check: heart and breathing rate, skin screening and sleep-apnea risk, with no wearable.',
+    problem: 'Basic pre-screening usually needs a wearable or a clinic visit. Most people have neither at the moment they need it.',
+    built: 'rPPG (CHROM/POS) over WebRTC for heart rate, HRV and breathing; an EfficientNet-B0 skin classifier; STOP-BANG plus MediaPipe jaw-angle for sleep-apnea risk. FastAPI, React, Supabase and Docker on Render.',
+    hard: 'Getting stable pulse signals from ordinary webcams under room lighting, and calibrating neck size from a credit card held in frame.',
+    metrics: [
+      { num: '<5 min', label: 'Full intake' },
+      { num: '3', label: 'Clinical modules' },
+      { num: '70.6%', label: 'Skin model accuracy' },
+    ],
+    stack: ['PyTorch', 'MediaPipe', 'FastAPI', 'React', 'Supabase', 'Docker'],
+    link: 'https://sleep-458w.onrender.com',
+    linkLabel: 'Live demo ↗',
+  },
+  {
+    name: 'TriageFlow',
+    cat: 'Multi-agent clinical intake · LangGraph',
+    accent: '#e6c38f',
+    summary: 'Turns free-text patient intake into a referral draft where every claim is checked against the source.',
+    problem: 'LLM drafts can invent symptoms or drugs. In a referral note, one made-up fact is worse than no note.',
+    built: '5-agent LangGraph pipeline: symptom extraction, a rules-first urgent/routine branch, a drug-interaction check in plain Python (no LLM), referral drafting, then a non-LLM grounding auditor.',
+    hard: 'Keeping safety-critical steps out of the model: urgency rules and drug checks are deterministic, and the auditor flags any sentence it cannot find in the intake text.',
+    metrics: [
+      { num: '5', label: 'Agents' },
+      { num: '3', label: 'Safety checks with no LLM' },
+      { num: 'Every', label: 'Draft audited against the intake' },
+    ],
+    stack: ['LangGraph', 'Groq', 'LLaMA 3', 'Python', 'Gradio'],
+    link: 'https://github.com/divyaannsh/triage',
+    linkLabel: 'View code ↗',
   },
 ];

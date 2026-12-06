@@ -1,16 +1,16 @@
 // src/components/Hero.jsx — Professional split hero with right-side animated terminal
 import { useEffect, useRef, useState } from 'react';
 import styles from './Hero.module.css';
+import { profile } from '../data/portfolio';
 
 const TERMINAL_LINES = [
-  { delay: 0,    text: '$ initializing divyansh.dev', color: '#00e5cc' },
-  { delay: 500,  text: '> loading: CardioX ECG v4.2 ✓ shipped', color: '#4ade80' },
-  { delay: 1100, text: '> ecg_leads: 12 | arrhythmias: 15+ detected', color: '#94a3b8' },
-  { delay: 1700, text: '> ai_stack: LangChain, FAISS, LLaMA3, RAG', color: '#818cf8' },
-  { delay: 2300, text: '> uptime: 99.9% | patients/day: 500+', color: '#f59e0b' },
-  { delay: 2900, text: '> aws_lambda: [activate, validate, auth] ✓', color: '#94a3b8' },
-  { delay: 3500, text: '> status: AVAILABLE_FOR_HIRE', color: '#4ade80' },
-  { delay: 4100, text: '█', color: '#00e5cc', cursor: true },
+  { delay: 0,    text: '~/divyansh — selected work', color: '#86d9c3' },
+  { delay: 550,  text: 'CardioX — 12-lead ECG platform · 113,395 ECGs validated', color: '#86d9c3' },
+  { delay: 1200, text: 'TrueSkin — webcam health pre-screening · live', color: '#969ba6' },
+  { delay: 1850, text: 'TriageFlow — multi-agent clinical intake · grounded', color: '#aeb2f0' },
+  { delay: 2500, text: 'focus — clinical software · signal processing · applied AI', color: '#e6c38f' },
+  { delay: 3150, text: 'status — open to roles & freelance', color: '#86d9c3' },
+  { delay: 3800, text: '█', color: '#86d9c3', cursor: true },
 ];
 
 function TerminalLine({ line, index }) {
@@ -45,7 +45,7 @@ function LiveStats() {
   return (
     <div className={styles.liveStats}>
       <div className={styles.statRow}><span className={styles.statKey}>LOCAL_TIME</span><span className={styles.statVal}>{time.toLocaleTimeString()}</span></div>
-      <div className={styles.statRow}><span className={styles.statKey}>UPTIME</span><span className={styles.statVal} style={{ color: '#4ade80' }}>99.9%</span></div>
+      <div className={styles.statRow}><span className={styles.statKey}>UPTIME</span><span className={styles.statVal} style={{ color: '#86d9c3' }}>99.9%</span></div>
       <div className={styles.statRow}><span className={styles.statKey}>MODE</span><span className={styles.statVal} style={{ color: '#ffd166' }}>CREATIVE</span></div>
       <div className={styles.statRow}><span className={styles.statKey}>THREAT_LVL</span><span className={styles.statVal} style={{ color: '#f87171' }}>MINIMAL</span></div>
     </div>
@@ -66,31 +66,31 @@ export default function Hero() {
         </div>
         <div className={styles.eyebrow}>
           <div className={styles.eyeLine} />
-          <span>Clinical Software Engineer · ECG Systems · Medical AI</span>
+          <span>Clinical Software · Signal Processing · Applied AI</span>
         </div>
         <h1 ref={h1Ref} className={styles.h1}>
           <span className={styles.l1}>Divyansh</span>
           <span className={styles.l2}>Srivastava</span>
         </h1>
         <p className={styles.desc}>
-          Clinical Software Engineer who shipped a hospital-deployed 12-lead
-          ECG system from scratch — signal processing to AWS backend — in 55 days.
-          1+ year shipping IEC 62304-compliant software.
+          I build software where mistakes are expensive — medical devices, ECG
+          interpretation and applied AI. Primary developer of CardioX, a 12-lead ECG
+          platform validated on 113,395 ECGs.
         </p>
         <div className={styles.btns}>
           <a href="#projects" className={styles.btnPrimary}>
-            <span className={styles.btnIcon}>▶</span> View Deployments
+            <span className={styles.btnIcon}>▶</span> View Work
           </a>
-          <a href="#contact" className={styles.btnOutline}>
-            <span className={styles.btnIcon}>⌗</span> Open Channel
+          <a href={profile.resume} download className={styles.btnOutline}>
+            <span className={styles.btnIcon}>↓</span> Résumé
           </a>
         </div>
         <div className={styles.stats}>
           {[
-            { num: '50k+', label: 'Lines Shipped' },
-            { num: '15+', label: 'Arrhythmias' },
-            { num: '500+', label: 'Daily Patients' },
-            { num: '99.9%', label: 'Uptime SLA' },
+            { num: '130K', label: 'Lines Owned' },
+            { num: '60+', label: 'Arrhythmia Types' },
+            { num: '113K', label: 'ECGs Validated' },
+            { num: '1.5 yr', label: 'Shipping' },
           ].map(s => (
             <div key={s.label} className={styles.statBox}>
               <div className={styles.statNum}>{s.num}</div>
@@ -109,8 +109,8 @@ export default function Hero() {
         <div className={styles.panelBar}>
           <div className={styles.panelDots}>
             <span style={{ background: '#ef4444' }} />
-            <span style={{ background: '#fbbf24' }} />
-            <span style={{ background: '#4ade80' }} />
+            <span style={{ background: '#e6c38f' }} />
+            <span style={{ background: '#86d9c3' }} />
           </div>
           <span className={styles.panelTitle}>CLINICAL_SYS v4.2 — SECURE</span>
           <div className={styles.panelLed} />
@@ -129,10 +129,10 @@ export default function Hero() {
         {/* skill bars */}
         <div className={styles.skillBars}>
           {[
-            { label: 'Python / Medical', pct: 97, color: '#00e5cc' },
-            { label: 'React.js / TS',    pct: 94, color: '#818cf8' },
-            { label: 'Signal Processing',pct: 90, color: '#f59e0b' },
-            { label: 'LangChain / AI',   pct: 85, color: '#f472b6' },
+            { label: 'Python / Medical', pct: 97, color: '#86d9c3' },
+            { label: 'React.js / TS',    pct: 94, color: '#aeb2f0' },
+            { label: 'Signal Processing',pct: 90, color: '#e6c38f' },
+            { label: 'LangChain / AI',   pct: 85, color: '#e7a6b2' },
             { label: 'AWS / DevOps',     pct: 80, color: '#60a5fa' },
           ].map(s => (
             <div key={s.label} className={styles.barRow}>
