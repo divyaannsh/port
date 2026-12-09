@@ -5,7 +5,7 @@ import { profile } from '../data/portfolio';
 
 const TERMINAL_LINES = [
   { delay: 0,    text: '~/divyansh — selected work', color: '#86d9c3' },
-  { delay: 550,  text: 'CardioX — 12-lead ECG platform · 113,395 ECGs validated', color: '#86d9c3' },
+  { delay: 550,  text: 'CardioX — 12-lead ECG platform · 1.2M ECGs validated', color: '#86d9c3' },
   { delay: 1200, text: 'TrueSkin — webcam health pre-screening · live', color: '#969ba6' },
   { delay: 1850, text: 'TriageFlow — multi-agent clinical intake · grounded', color: '#aeb2f0' },
   { delay: 2500, text: 'focus — clinical software · signal processing · applied AI', color: '#e6c38f' },
@@ -75,7 +75,7 @@ export default function Hero() {
         <p className={styles.desc}>
           I build software where mistakes are expensive — medical devices, ECG
           interpretation and applied AI. Primary developer of CardioX, a 12-lead ECG
-          platform validated on 113,395 ECGs.
+          platform validated on 1.2 million ECGs.
         </p>
         <div className={styles.btns}>
           <a href="#projects" className={styles.btnPrimary}>
@@ -89,7 +89,7 @@ export default function Hero() {
           {[
             { num: '130K', label: 'Lines Owned' },
             { num: '60+', label: 'Arrhythmia Types' },
-            { num: '113K', label: 'ECGs Validated' },
+            { num: '1.2M', label: 'ECGs Validated' },
             { num: '1.5 yr', label: 'Shipping' },
           ].map(s => (
             <div key={s.label} className={styles.statBox}>

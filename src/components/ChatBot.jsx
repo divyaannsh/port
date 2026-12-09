@@ -11,17 +11,22 @@ const INTENTS = [
   {
     id: 'cardiox',
     keys: ['cardiox', 'ecg', 'arrhythmia', 'heart', 'deckmount', 'medical device', 'clinical'],
-    a: "CardioX is a 12-lead ECG desktop platform he's the primary developer of at Deckmount — 585 of 779 commits on a 130K-line app. It detects 60+ arrhythmia / incident types, validated on 113,395 ECGs, agreeing with GE 12SL at 99.0% HR, 97.3% QRS, 96.4% QTc.",
+    a: "CardioX is a 12-lead ECG desktop platform he's the primary developer of at Deckmount — 585 of 779 commits on a 130K-line app. It detects 60+ arrhythmia / incident types, validated on 1.2 million ECGs, agreeing with GE 12SL at 99.0% HR, 97.3% QRS, 96.4% QTc.",
   },
   {
     id: 'trueskin',
     keys: ['trueskin', 'true skin', 'webcam', 'skin', 'rppg', 'sleep', 'apnea', 'pre-screen', 'prescreen'],
-    a: "TrueSkin is a live, zero-hardware webcam health pre-screening platform. In under 5 minutes it does rPPG heart/breathing rate, an EfficientNet-B0 skin classifier (70.6% acc), and STOP-BANG sleep-apnea risk. Try it: https://sleep-458w.onrender.com",
+    a: "TrueSkin is a live, zero-hardware webcam health pre-screening platform. In under 5 minutes it does rPPG heart/breathing rate, an EfficientNet-B0 skin classifier (70.6% acc), and STOP-BANG sleep-apnea risk. Try it: https://trueskin.chaibytes.in",
   },
   {
     id: 'triageflow',
     keys: ['triage', 'triageflow', 'agent', 'langgraph', 'referral', 'multi-agent', 'grounding'],
     a: "TriageFlow is a 5-agent LangGraph pipeline that turns free-text patient intake into a referral draft where every claim is audited against the source. Safety-critical steps (urgency, drug checks) are deterministic Python, not the LLM.",
+  },
+  {
+    id: 'clients',
+    keys: ['client', 'rajindra', 'rajinder', 'chiller', 'sociapa', 'luxor', 'agency', 'ads dashboard'],
+    a: "Client work, all live. Rajindra Air Conditioner is a site for an industrial chiller maker, with a chiller selector and a map of 51 installs: https://rajinder.vercel.app — The Sociapa Ads Dashboard is a multi-client ad analytics platform for a marketing agency, covering Meta, Google Ads and LinkedIn: https://sociapa.vercel.app — The Luxor corporate website was delivered for Sociapa: https://luxor-red.vercel.app",
   },
   {
     id: 'skills',
@@ -63,6 +68,7 @@ const GREETING = {
 const QUICK = [
   { label: 'What does he build?', q: 'what does he build' },
   { label: 'CardioX', q: 'cardiox' },
+  { label: 'Client work', q: 'client work' },
   { label: 'His stack', q: 'skills' },
   { label: 'Hire / contact', q: 'contact' },
 ];

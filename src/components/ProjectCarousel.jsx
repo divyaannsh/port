@@ -1,14 +1,18 @@
 // src/components/ProjectCarousel.jsx
-// 3D cylindrical carousel: cards sit on a rotating cylinder (CSS 3D, no WebGL).
+// Full-screen 3D cylindrical carousel: cards sit on a rotating cylinder (CSS 3D, no WebGL) that runs
+// past both edges of the screen. The front card carries the full project details and its link.
 // Auto-spins slowly; drag/swipe with inertia, arrows, keyboard, or click a card to bring it to the front.
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
 import styles from './ProjectCarousel.module.css';
 
 const AUTO_SPEED = 0.006;   // deg per ms while auto-spinning
 const RESUME_AFTER = 3500;  // ms of rest before auto-spin resumes
-const short = (s, n = 200) => (s.length > n ? `${s.slice(0, s.lastIndexOf(' ', n))}…` : s);
 const mod = (a, n) => ((a % n) + n) % n;
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+
+// Phones: one big card, its neighbours peeking in. Wider screens: about a third of the width,
+// which makes the cylinder wide enough to run off both edges.
+const cardWidthFor = (stageW) => (stageW < 700 ? Math.max(260, stageW * 0.8) : clamp(stageW * 0.34, 340, 640));
 
 export default function ProjectCarousel({ projects }) {
   const N = projects.length;
@@ -17,17 +21,18 @@ export default function ProjectCarousel({ projects }) {
   const ringRef = useRef(null);
   const cardRefs = useRef([]);
   const sim = useRef({ angle: 0, vel: 0, target: 0, mode: 'auto', restSince: 0, hover: false, drag: null });
-  const [cardW, setCardW] = useState(300);
+  const [cardW, setCardW] = useState(400);
   const [active, setActive] = useState(0);
   const reduced = useRef(typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
-  const radius = Math.round(cardW / 2 / Math.tan(Math.PI / N)) + 40;
+  const radius = Math.round(cardW / 2 / Math.tan(Math.PI / N) + Math.max(24, cardW * 0.06));
+  const perspective = Math.round(radius * 2.2);
 
   // card width follows the stage width
   useEffect(() => {
     const el = stageRef.current;
     if (!el) return;
-    const ro = new ResizeObserver(([e]) => setCardW(Math.max(260, Math.min(440, e.contentRect.width * 0.23))));
+    const ro = new ResizeObserver(([e]) => setCardW(Math.round(cardWidthFor(e.contentRect.width))));
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
@@ -86,6 +91,7 @@ export default function ProjectCarousel({ projects }) {
 
   // drag / swipe with inertia
   const onPointerDown = (e) => {
+    if (e.target.closest('a')) return;            // let the front card's link be clicked
     const s = sim.current;
     s.drag = { x: e.clientX, angle: s.angle, t: performance.now(), lastX: e.clientX, moved: 0 };
     s.mode = 'drag'; s.vel = 0;
@@ -118,13 +124,12 @@ export default function ProjectCarousel({ projects }) {
     if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
   };
 
-  const p = projects[active];
   return (
     <div className={styles.wrap} role="region" aria-roledescription="carousel" aria-label="Projects">
       <div
         ref={stageRef}
         className={styles.stage}
-        style={{ '--card-w': `${cardW}px` }}
+        style={{ '--card-w': `${cardW}px`, perspective: `${perspective}px` }}
         tabIndex={0}
         onKeyDown={onKeyDown}
         onPointerDown={onPointerDown}
@@ -135,32 +140,52 @@ export default function ProjectCarousel({ projects }) {
         onMouseLeave={() => { sim.current.hover = false; }}
       >
         <div ref={ringRef} className={styles.ring}>
-          {projects.map((proj, i) => (
-            <article
-              key={proj.name}
-              ref={(el) => { cardRefs.current[i] = el; }}
-              data-index={i}
-              className={`${styles.card} ${i === active ? styles.front : ''}`}
-              style={{ '--accent-c': proj.accent, transform: `rotateY(${i * step}deg) translateZ(${radius}px)` }}
-              aria-hidden={i !== active}
-            >
-              <span className={styles.cardNo} aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-              <div className={styles.cardTop}>
-                <span className={styles.cat}>// {proj.cat}</span>
-                {proj.isLive && <span className={styles.live}>● Live</span>}
-              </div>
-              <h3 className={styles.name}>{proj.name}</h3>
-              <p className={styles.desc}>{short(proj.desc.replace(/\n/g, ' '))}</p>
-              <div className={styles.cardFoot}>
-                <div className={styles.stack}>
-                  {proj.stack.slice(0, 4).map((s) => <span key={s} className={styles.pill}>{s}</span>)}
+          {projects.map((proj, i) => {
+            const isFront = i === active;
+            const hasLink = proj.link && proj.link !== '#';
+            return (
+              <article
+                key={proj.name}
+                ref={(el) => { cardRefs.current[i] = el; }}
+                data-index={i}
+                className={`${styles.card} ${isFront ? styles.front : ''}`}
+                style={{ '--accent-c': proj.accent, transform: `rotateY(${i * step}deg) translateZ(${radius}px)` }}
+                aria-hidden={!isFront}
+              >
+                <span className={styles.cardNo} aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <div className={styles.cardTop}>
+                  <span className={styles.cat}>// {proj.cat}</span>
+                  {proj.isLive && <span className={styles.live}>● Live</span>}
                 </div>
-                {proj.link && proj.link !== '#' && (
-                  <span className={styles.cardGo} aria-hidden="true">{proj.isLive ? 'Live ↗' : 'Code ↗'}</span>
+                <h3 className={styles.name}>{proj.name}</h3>
+                {proj.badge && <div className={styles.badge}>{proj.badge}</div>}
+                <div className={styles.desc}>
+                  <p>{proj.desc.replace(/\n/g, ' ')}</p>
+                </div>
+                {proj.stats && (
+                  <div className={styles.stats}>
+                    {proj.stats.map((s) => <div key={s.label}><b>{s.num}</b><span>{s.label}</span></div>)}
+                  </div>
                 )}
-              </div>
-            </article>
-          ))}
+                <div className={styles.cardFoot}>
+                  <div className={styles.stack}>
+                    {proj.stack.slice(0, 6).map((s) => <span key={s} className={styles.pill}>{s}</span>)}
+                  </div>
+                  {hasLink && (
+                    <a
+                      href={proj.link}
+                      target="_blank"
+                      rel="noreferrer"
+                      className={styles.cta}
+                      tabIndex={isFront ? 0 : -1}
+                    >
+                      {proj.isLive ? 'Live demo ↗' : 'View code ↗'}
+                    </a>
+                  )}
+                </div>
+              </article>
+            );
+          })}
         </div>
         <div className={styles.floor} aria-hidden="true" />
       </div>
@@ -170,41 +195,7 @@ export default function ProjectCarousel({ projects }) {
         <span className={styles.counter}>{String(active + 1).padStart(2, '0')} / {String(N).padStart(2, '0')}</span>
         <button className={styles.arrow} onClick={() => go(1)} aria-label="Next project">→</button>
       </div>
-
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={p.name}
-          className={styles.detail}
-          style={{ '--accent-c': p.accent }}
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -8 }}
-          transition={{ duration: 0.25 }}
-          aria-live="polite"
-        >
-          <div className={styles.detailHead}>
-            <div>
-              <div className={styles.cat}>// {p.cat}</div>
-              <h3 className={styles.detailName}>{p.name}</h3>
-            </div>
-            {p.link && p.link !== '#' && (
-              <a href={p.link} target="_blank" rel="noreferrer" className={styles.cta}>
-                {p.isLive ? 'Live demo ↗' : 'View code ↗'}
-              </a>
-            )}
-          </div>
-          {p.badge && <div className={styles.badge}>{p.badge}</div>}
-          <p className={styles.detailDesc}>{p.desc.replace(/\n/g, ' ')}</p>
-          {p.stats && (
-            <div className={styles.stats}>
-              {p.stats.map((s) => <div key={s.label}><b>{s.num}</b><span>{s.label}</span></div>)}
-            </div>
-          )}
-          <div className={styles.stack}>
-            {p.stack.map((s) => <span key={s} className={styles.pill}>{s}</span>)}
-          </div>
-        </motion.div>
-      </AnimatePresence>
+      <p className={styles.srOnly} aria-live="polite">{projects[active].name}</p>
     </div>
   );
 }

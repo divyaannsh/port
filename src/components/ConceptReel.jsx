@@ -21,7 +21,7 @@ const ECG_PATH = (() => {
 })();
 
 const SCENES = [
-  { title: 'CardioX — 12-lead ECG platform', sub: '60+ arrhythmia types · validated on 113,395 ECGs' },
+  { title: 'CardioX — 12-lead ECG platform', sub: '60+ arrhythmia types · validated on 1.2M ECGs' },
   { title: 'TrueSkin — webcam pre-screening', sub: 'rPPG heart rate · skin check · sleep-apnea risk · under 5 min' },
   { title: 'TriageFlow — multi-agent intake', sub: 'symptom → urgency → drug check → draft → grounding audit' },
 ];

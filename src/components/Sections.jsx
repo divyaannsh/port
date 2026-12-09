@@ -15,6 +15,7 @@ const initials = (name) => name.trim().split(/\s+/).slice(0, 2).map((w) => w[0])
 function CountUp({ end, suffix = '', dur = 1400 }) {
   const ref = useRef(null);
   const [val, setVal] = useState(0);
+  const dec = (String(end).split('.')[1] || '').length; // keep decimals, e.g. 1.2M
   useEffect(() => {
     const el = ref.current; if (!el) return;
     const io = new IntersectionObserver(([e]) => {
@@ -22,14 +23,14 @@ function CountUp({ end, suffix = '', dur = 1400 }) {
       const t0 = performance.now();
       const tick = (t) => {
         const p = Math.min(1, (t - t0) / dur);
-        setVal(Math.round(end * (1 - Math.pow(1 - p, 3))));
+        setVal(+(end * (1 - Math.pow(1 - p, 3))).toFixed(dec));
         if (p < 1) requestAnimationFrame(tick);
       };
       requestAnimationFrame(tick);
     }, { threshold: 0.4 });
     io.observe(el); return () => io.disconnect();
-  }, [end, dur]);
-  return <span ref={ref}>{val.toLocaleString('en-IN')}{suffix}</span>;
+  }, [end, dur, dec]);
+  return <span ref={ref}>{val.toLocaleString('en-IN', { minimumFractionDigits: dec })}{suffix}</span>;
 }
 
 // ─── About ────────────────────────────────────────────────────────
@@ -44,7 +45,7 @@ export function About() {
   const counters = [
     { n: 130, s: 'K', l: 'Lines owned' },
     { n: 60, s: '+', l: 'Arrhythmia types' },
-    { n: 113395, s: '', l: 'ECGs validated' },
+    { n: 1.2, s: 'M', l: 'ECGs validated' },
     { n: 3, s: '', l: 'Products shipped' },
   ];
   return (
@@ -71,7 +72,7 @@ export function About() {
           <RevealItem delay={0.12}>
             <div className={styles.aboutText}>
               <p>I build software where mistakes are expensive — <strong>medical devices, ECG interpretation and clinical workflows</strong> — and I like problems that sit between hardware, signal and UI.</p>
-              <p>At <span className={styles.hl}>Deckmount Electronics</span> I'm the primary developer across a medical-device line: <strong>CardioX</strong> (12-lead ECG platform, 585/779 commits on a 130K-line app, 60+ arrhythmia types, validated on 113,395 ECGs), <strong>ResproX</strong> (CPAP telemetry portal over AWS IoT Core) and <strong>Muster</strong> (zero-knowledge attendance &amp; payroll).</p>
+              <p>At <span className={styles.hl}>Deckmount Electronics</span> I'm the primary developer across a medical-device line: <strong>CardioX</strong> (12-lead ECG platform, 585/779 commits on a 130K-line app, 60+ arrhythmia types, validated on 1.2 million ECGs), <strong>ResproX</strong> (CPAP telemetry portal over AWS IoT Core) and <strong>Muster</strong> (zero-knowledge attendance &amp; payroll).</p>
               <p>Before that, <span className={styles.hl}>Zidio Development</span> (React/TypeScript products, real-time APIs) and <span className={styles.hl}>Ingelt Marketing</span> (responsive, animated front-ends). Outside work: RAG pipelines, multi-agent AI and full-stack SaaS.</p>
               <p className={styles.aboutEdu}>B.Tech, Information Technology · <strong>Inderprastha Engineering College</strong> · 8.1 GPA</p>
 
@@ -298,7 +299,7 @@ export function DemoReel() {
             {!yt && !isFile && <ConceptReel />}
           </div>
           <div className={styles.demoCta}>
-            <a href="https://sleep-458w.onrender.com" target="_blank" rel="noreferrer" className={styles.btnPrimary}>▶ Try the live TrueSkin demo</a>
+            <a href="https://trueskin.chaibytes.in" target="_blank" rel="noreferrer" className={styles.btnPrimary}>▶ Try the live TrueSkin demo</a>
             <span className={styles.demoCtaNote}>Animated concept reel · real product footage coming soon</span>
           </div>
         </RevealItem>
