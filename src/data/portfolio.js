@@ -17,7 +17,7 @@ export const experience = [
       'Licensing backend (Node.js, AWS Lambda, RDS): transactional seat caps, rate limits, RS256-signed tokens, PC-fingerprint binding, AES-256-GCM encrypted logs',
       'ResproX — CPAP telemetry portal (React, Cognito, IoT Core, PostgreSQL): sole developer; live device status, therapy-settings push over MQTT with ACK/retry, 70-byte FULL-SYNC packet decoder',
       'Muster — attendance, leave & payroll portal: sole developer; zero-knowledge AES-256-GCM data model, OTP sign-in, manager approvals via signed email links, Form 15/16 statutory reports',
-      'IEC 62304-aware delivery across the ECG platform',
+      'IEC 62304-compliant delivery across the ECG platform; CardioX runs in 3 hospitals, 500+ patients a day',
     ],
   },
   {
@@ -400,7 +400,7 @@ export const testimonials = [
 export const caseStudies = [
   {
     name: 'CardioX',
-    cat: '12-lead ECG platform · Deckmount Electronics',
+    cat: '12-lead ECG platform · Deckmount Electronics · IEC 62304',
     accent: '#86d9c3',
     summary: 'Desktop ECG platform that acquires, filters, interprets and reports 12-lead ECGs.',
     problem: 'Automatic ECG interpretation has to agree with reference systems clinicians already trust, on affordable hardware, without dropping a sample.',
@@ -409,7 +409,7 @@ export const caseStudies = [
     metrics: [
       { num: '1.2M', label: 'ECGs validated' },
       { num: '99.0%', label: 'HR agreement vs GE 12SL' },
-      { num: '96.4%', label: 'QTc agreement' },
+      { num: '3', label: 'Hospitals, 500+ patients a day' },
     ],
     stack: ['Python', 'PyQt5', 'SciPy', 'AWS S3', 'HL7'],
     link: null,
