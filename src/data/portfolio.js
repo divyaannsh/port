@@ -53,7 +53,7 @@ export const experience = [
 // Single source of truth for contact + the action buttons.
 export const profile = {
   name: 'Divyansh Srivastava',
-  title: 'Software Engineer — Clinical Software, Signal Processing & Applied AI',
+  title: 'AI-Focused Software Engineer — LLM Agents, RAG & Medical-Device Software',
   photo: '/divyansh.jpg',
   resume: '/Divyansh_Srivastava_Resume.pdf',
   phone: '+919560350477',
@@ -84,6 +84,54 @@ export const projects = [
       { num: '60+', label: 'Arrhythmia types' },
       { num: '5', label: 'PDF Layouts' },
     ],
+  },
+  // ── Applied AI ──
+  {
+    name: 'SiteSmith',
+    cat: 'Applied AI — Multi-Agent Voice App',
+    desc: 'A shop owner talks for two minutes in Hinglish or English, by voice or text, and gets a live website. A 10-agent pipeline (conversation, retriever, copywriter, designer, planner, photographer, builder, QA, deployer, editor) builds the site, scores it out of 100 and publishes it. The LLM handles the conversation, the copy and edits. Code handles design, build and QA. The conversation runs on Claude or a local Ollama model with zod-validated structured output. Code checks every extracted fact and only starts a build when the owner says yes and nothing required is missing. With no API key, a rule-based engine takes over, so the public demo costs nothing to run. The generated sites are self-contained, run under a strict Content-Security-Policy and include a 3D service carousel, an open-now badge and a WhatsApp enquiry form. You can edit a live site by voice ("button laal karo").',
+    stack: ['TypeScript', 'Node.js', 'React 19', 'Claude API', 'Ollama', 'zod', 'BM25 RAG', 'Web Speech API'],
+    link: 'https://github.com/divyaannsh/sitesmith',
+    span: 12,
+    accent: '#86d9c3',
+    badge: '🎙️ 10 agents · Hinglish voice · Runs with zero API keys',
+    stats: [
+      { num: '10', label: 'Agents' },
+      { num: '100/100', label: 'QA score' },
+      { num: '50', label: 'Tests' },
+      { num: '₹0', label: 'Demo cost' },
+    ],
+  },
+  {
+    name: 'TowerPulse AI',
+    cat: 'Applied AI — Text-to-SQL',
+    desc: 'Natural-language exception reports for telecom tower operations, built to replace manual Power BI filtering. You ask "which Delhi sites missed SLA last month?" and an LLM writes the SQL. A validation layer allows SELECT only, blocks any column that is not in the schema, runs an EXPLAIN pre-check and logs every query. An exception engine then flags SLA breaches, energy overruns and colocation shortfalls, and the report ends with a plain-language summary and the ₹ impact.',
+    stack: ['Python', 'Groq', 'LLaMA 3', 'SQLite', 'Streamlit'],
+    link: 'https://aisales-report-atirzagapfwkoxg9sejymv.streamlit.app/',
+    span: 6,
+    accent: '#aeb2f0',
+    isLive: true,
+    badge: '🗼 Live · Guarded text-to-SQL',
+  },
+  {
+    name: 'VoiceScribe',
+    cat: 'Medical AI — Voice to SOAP Notes',
+    desc: 'A doctor dictates and VoiceScribe returns a structured SOAP note. Groq Whisper transcribes the audio, LLaMA 3 extracts the fields, and a fuzzy-match grounding check flags any field it cannot find in the transcript, so a made-up drug or dose is shown to the reviewer instead of slipping into the note.',
+    stack: ['Python', 'Groq Whisper', 'LLaMA 3', 'Gradio'],
+    link: 'https://github.com/divyaannsh/voicescribe',
+    span: 6,
+    accent: '#e6c38f',
+    badge: '🩺 Grounding-checked SOAP notes',
+  },
+  {
+    name: 'Reel',
+    cat: 'On-Device AI — Browser Video Editor',
+    desc: 'A multi-track video editor that runs entirely in the browser, with no server or account. ffmpeg.wasm handles trimming, effects and MP4 export. Whisper runs on device through transformers.js for auto captions, including real Devanagari, and for auto B-roll matched to what the speaker says. Captions are drawn with the browser\'s text engine because FFmpeg drawtext breaks Hindi matras.',
+    stack: ['TypeScript', 'React', 'ffmpeg.wasm', 'transformers.js', 'Whisper'],
+    link: 'https://github.com/divyaannsh/Videoediting',
+    span: 12,
+    accent: '#e7a6b2',
+    badge: '🎬 On-device Whisper · No server',
   },
   // ── Client work ──
   {
@@ -279,6 +327,18 @@ export const hackathons = [
 
 export const skills = [
   {
+    label: '// Applied AI',
+    color: '#e6c38f',
+    items: [
+      { name: 'LLM Agents / LangGraph', level: 4 },
+      { name: 'RAG · FAISS · BM25', level: 4 },
+      { name: 'Claude · LLaMA 3 · Groq', level: 4 },
+      { name: 'Structured Output / Tool Use', level: 4 },
+      { name: 'Grounding Checks / Guardrails', level: 4 },
+      { name: 'Whisper / Voice AI', level: 4 },
+    ],
+  },
+  {
     label: '// Clinical & Signal Processing',
     color: '#86d9c3',
     items: [
@@ -291,39 +351,29 @@ export const skills = [
     ],
   },
   {
-    label: '// AI / Data',
-    color: '#e6c38f',
+    label: '// ML & Data',
+    color: '#60a5fa',
     items: [
-      { name: 'LangChain / RAG', level: 4 },
-      { name: 'FAISS / Pinecone', level: 3 },
-      { name: 'LLaMA3 / OpenAI', level: 4 },
+      { name: 'PyTorch', level: 3 },
+      { name: 'Computer Vision / MediaPipe', level: 3 },
       { name: 'Signal Processing', level: 5 },
-      { name: 'Pandas / Plotly', level: 4 },
-      { name: 'Computer Vision', level: 3 },
+      { name: 'Text-to-SQL', level: 4 },
+      { name: 'Pandas / NumPy', level: 4 },
+      { name: 'Plotly / Dash', level: 4 },
     ],
   },
   {
-    label: '// Backend & Cloud',
+    label: '// Full-Stack & Cloud',
     color: '#aeb2f0',
     items: [
-      { name: 'AWS Lambda / S3', level: 4 },
-      { name: 'PostgreSQL / SQL', level: 3 },
+      { name: 'React / TypeScript', level: 5 },
       { name: 'Node.js / Express', level: 4 },
+      { name: 'FastAPI', level: 4 },
+      { name: 'AWS Lambda / S3 / IoT Core', level: 4 },
+      { name: 'PostgreSQL / SQL', level: 3 },
       { name: 'Docker / CI/CD', level: 3 },
       { name: 'REST APIs / WebSockets', level: 4 },
       { name: 'System Design', level: 4 },
-    ],
-  },
-  {
-    label: '// Frontend',
-    color: '#e7a6b2',
-    items: [
-      { name: 'React.js', level: 5 },
-      { name: 'TypeScript', level: 4 },
-      { name: 'Redux Toolkit', level: 4 },
-      { name: 'Tailwind CSS', level: 5 },
-      { name: 'Framer Motion', level: 3 },
-      { name: 'PyQt5 UI', level: 5 },
     ],
   },
 ];
@@ -397,6 +447,23 @@ export const caseStudies = [
     ],
     stack: ['LangGraph', 'Groq', 'LLaMA 3', 'Python', 'Gradio'],
     link: 'https://github.com/divyaannsh/triage',
+    linkLabel: 'View code ↗',
+  },
+  {
+    name: 'SiteSmith',
+    cat: 'Hinglish voice agent → live website · Hackathon',
+    accent: '#e7a6b2',
+    summary: 'A shop owner talks for two minutes in Hinglish and gets a live, premium website with a WhatsApp enquiry form.',
+    problem: 'Most small Indian shops have no website, and website builders assume the owner can type English and fill in forms.',
+    built: '10-agent pipeline: conversation, retriever (BM25 over industry playbooks), copywriter, designer, planner, photographer, builder, a QA agent that scores each site, deployer and a voice editor. Only the conversation, copy and edit steps use the LLM. The conversation runs on Claude or a local Ollama model with zod-validated structured output.',
+    hard: 'Keeping the LLM out of decisions that matter. Code validates every extracted fact and only starts a build when the owner says yes and nothing required is missing. If the model fails or no key is set, a rule-based Hinglish engine answers instead, so the public demo runs at zero cost.',
+    metrics: [
+      { num: '10', label: 'Agents, 3 of them LLM-driven' },
+      { num: '100/100', label: 'QA score on generated sites' },
+      { num: '₹0', label: 'To run the demo, no API key' },
+    ],
+    stack: ['TypeScript', 'Node.js', 'React', 'Claude API', 'Ollama', 'zod'],
+    link: 'https://github.com/divyaannsh/sitesmith',
     linkLabel: 'View code ↗',
   },
 ];

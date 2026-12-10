@@ -35,11 +35,11 @@ function CountUp({ end, suffix = '', dur = 1400 }) {
 
 // ─── About ────────────────────────────────────────────────────────
 export function About() {
-  const techs = ['Python', 'PyQt5', 'SciPy', 'React', 'TypeScript', 'Node.js', 'FastAPI', 'LangGraph', 'LangChain', 'FAISS', 'AWS', 'IoT Core', 'PostgreSQL', 'Docker', 'PyTorch'];
+  const techs = ['Python', 'TypeScript', 'LangGraph', 'LangChain', 'Claude API', 'Groq', 'FAISS', 'Whisper', 'PyTorch', 'FastAPI', 'Node.js', 'React', 'PyQt5', 'SciPy', 'AWS', 'PostgreSQL', 'Docker'];
   const focus = [
+    { k: 'Applied AI', d: 'LLM agents, RAG, structured output, grounding checks, voice, text-to-SQL' },
     { k: 'Clinical Software', d: '12-lead ECG, CPAP telemetry, PyQt5 desktop, HL7 & IEC 62304' },
     { k: 'Signal Processing', d: 'QRS detection, filtering, rPPG, noise + artifact handling' },
-    { k: 'Applied AI', d: 'RAG, multi-agent pipelines, grounding checks, text-to-SQL' },
     { k: 'Full-Stack & Cloud', d: 'React, Node, FastAPI, AWS Lambda / IoT Core / S3' },
   ];
   const counters = [
@@ -60,7 +60,7 @@ export function About() {
                 <span className={styles.portraitRing} aria-hidden="true" />
               </div>
               <div className={styles.portraitName}>{profile.name}</div>
-              <div className={styles.portraitRole}>Software Engineer · Clinical + AI</div>
+              <div className={styles.portraitRole}>Software Engineer · Applied AI + Clinical</div>
               <div className={styles.portraitStatus}><span className={styles.pulse} /> Open to roles &amp; freelance</div>
               <div className={styles.portraitLinks}>
                 <a href={`tel:${profile.phone}`} aria-label="Call">Call</a>
@@ -158,7 +158,7 @@ export function Experience() {
 // ─── Projects ─────────────────────────────────────────────────────
 export function Projects() {
   // Case studies get the deep treatment; everything else rides the carousel (no duplicates).
-  const featured = new Set(['CardioX', 'TrueSkin', 'TriageFlow']);
+  const featured = new Set(['CardioX', 'TrueSkin', 'TriageFlow', 'SiteSmith']);
   const moreProjects = projects.filter(p => !p.isFeatured && ![...featured].some(f => p.name.startsWith(f)));
   return (
     <section id="projects" className={styles.bgAlt}>
@@ -320,7 +320,7 @@ export function Contact() {
             <span>something great?</span>
           </h2>
           <p className={styles.contactSub}>
-            Open to full-time SDE roles, medical software, AI/ML projects, and freelance work.<br />
+            Open to AI / LLM engineering roles, health-tech software and freelance work.<br />
             Let's make something people remember.
           </p>
           <div className={styles.contactLinks}>

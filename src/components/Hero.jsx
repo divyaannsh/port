@@ -8,9 +8,10 @@ const TERMINAL_LINES = [
   { delay: 550,  text: 'CardioX — 12-lead ECG platform · 1.2M ECGs validated', color: '#86d9c3' },
   { delay: 1200, text: 'TrueSkin — webcam health pre-screening · live', color: '#969ba6' },
   { delay: 1850, text: 'TriageFlow — multi-agent clinical intake · grounded', color: '#aeb2f0' },
-  { delay: 2500, text: 'focus — clinical software · signal processing · applied AI', color: '#e6c38f' },
-  { delay: 3150, text: 'status — open to roles & freelance', color: '#86d9c3' },
-  { delay: 3800, text: '█', color: '#86d9c3', cursor: true },
+  { delay: 2500, text: 'SiteSmith — Hinglish voice agent → live website', color: '#e7a6b2' },
+  { delay: 3150, text: 'focus — LLM agents · RAG · medical-device software', color: '#e6c38f' },
+  { delay: 3800, text: 'status — open to AI roles & freelance', color: '#86d9c3' },
+  { delay: 4450, text: '█', color: '#86d9c3', cursor: true },
 ];
 
 function TerminalLine({ line, index }) {
@@ -66,15 +67,15 @@ export default function Hero() {
         </div>
         <div className={styles.eyebrow}>
           <div className={styles.eyeLine} />
-          <span>Clinical Software · Signal Processing · Applied AI</span>
+          <span>LLM Agents · RAG · Medical-Device Software</span>
         </div>
         <h1 ref={h1Ref} className={styles.h1}>
           <span className={styles.l1}>Divyansh</span>
           <span className={styles.l2}>Srivastava</span>
         </h1>
         <p className={styles.desc}>
-          I build software where mistakes are expensive — medical devices, ECG
-          interpretation and applied AI. Primary developer of CardioX, a 12-lead ECG
+          I build AI and software where mistakes are expensive — LLM agents that are
+          rules-first and grounding-checked, and medical-device software. Primary developer of CardioX, a 12-lead ECG
           platform validated on 1.2 million ECGs.
         </p>
         <div className={styles.btns}>
@@ -132,7 +133,7 @@ export default function Hero() {
             { label: 'Python / Medical', pct: 97, color: '#86d9c3' },
             { label: 'React.js / TS',    pct: 94, color: '#aeb2f0' },
             { label: 'Signal Processing',pct: 90, color: '#e6c38f' },
-            { label: 'LangChain / AI',   pct: 85, color: '#e7a6b2' },
+            { label: 'LLM Agents / RAG', pct: 85, color: '#e7a6b2' },
             { label: 'AWS / DevOps',     pct: 80, color: '#60a5fa' },
           ].map(s => (
             <div key={s.label} className={styles.barRow}>

@@ -24,6 +24,16 @@ const INTENTS = [
     a: "TriageFlow is a 5-agent LangGraph pipeline that turns free-text patient intake into a referral draft where every claim is audited against the source. Safety-critical steps (urgency, drug checks) are deterministic Python, not the LLM.",
   },
   {
+    id: 'sitesmith',
+    keys: ['sitesmith', 'site smith', 'hinglish', 'voice agent', 'website builder', 'hackathon project', 'small business'],
+    a: "SiteSmith is his hackathon project: a shop owner talks for two minutes in Hinglish and gets a live website with a WhatsApp enquiry form. A 10-agent pipeline builds it, a QA agent scores it out of 100, and the owner can edit it by voice. The conversation runs on Claude or a local Ollama model with validated structured output, and a rule-based engine takes over when there is no API key, so the demo costs nothing to run. Code: https://github.com/divyaannsh/sitesmith",
+  },
+  {
+    id: 'ai-projects',
+    keys: ['towerpulse', 'text-to-sql', 'sql', 'voicescribe', 'soap', 'reel', 'video editor', 'whisper', 'rag', 'llm', 'ai project'],
+    a: "Other AI work: TowerPulse AI (text-to-SQL exception reports with SELECT-only, schema-checked queries, live: https://aisales-report-atirzagapfwkoxg9sejymv.streamlit.app/), VoiceScribe (dictation to SOAP notes with a grounding check, https://github.com/divyaannsh/voicescribe) and Reel (in-browser video editor with on-device Whisper captions, including Hindi).",
+  },
+  {
     id: 'clients',
     keys: ['client', 'rajindra', 'rajinder', 'chiller', 'sociapa', 'luxor', 'agency', 'ads dashboard'],
     a: "Client work, all live. Rajindra Air Conditioner is a site for an industrial chiller maker, with a chiller selector and a map of 51 installs: https://rajinder.vercel.app — The Sociapa Ads Dashboard is a multi-client ad analytics platform for a marketing agency, covering Meta, Google Ads and LinkedIn: https://sociapa.vercel.app — The Luxor corporate website was delivered for Sociapa: https://luxor-red.vercel.app",
@@ -31,7 +41,7 @@ const INTENTS = [
   {
     id: 'skills',
     keys: ['skill', 'stack', 'tech', 'language', 'tool', 'framework', 'know', 'good at'],
-    a: "Core stack: Python, PyQt5, SciPy (clinical + signal processing); React, TypeScript, Node, FastAPI (full-stack); LangChain / LangGraph / FAISS (applied AI); AWS Lambda / IoT Core / S3, PostgreSQL, Docker (cloud).",
+    a: "Applied AI: LangGraph, LangChain, RAG (FAISS, BM25), Claude, LLaMA 3 on Groq, Whisper, structured output and grounding checks. Clinical: Python, PyQt5, SciPy, ECG signal processing. Full-stack and cloud: React, TypeScript, Node, FastAPI, AWS Lambda / IoT Core / S3, PostgreSQL, Docker.",
   },
   {
     id: 'experience',
@@ -41,7 +51,7 @@ const INTENTS = [
   {
     id: 'contact',
     keys: ['contact', 'email', 'reach', 'hire', 'available', 'phone', 'call', 'connect', 'freelance'],
-    a: `Open to full-time SDE roles, medical software, AI/ML and freelance. Email ${profile.email}, call ${profile.phoneDisplay}, or WhatsApp. Links are in the Contact section below.`,
+    a: `Open to AI / LLM engineering roles, health-tech software and freelance. Email ${profile.email}, call ${profile.phoneDisplay}, or WhatsApp. Links are in the Contact section below.`,
   },
   {
     id: 'resume',
