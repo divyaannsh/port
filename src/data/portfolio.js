@@ -186,7 +186,7 @@ export const projects = [
   {
     name: 'Clinical RAG Voice Bot',
     cat: 'Medical AI / NLP',
-    desc: 'Proof-of-concept for clinical voice query systems. LangChain + FAISS + LLaMA3 with sub-second latency via Groq Whisper. Directly applicable to diagnostic assistant workflows. Semantic chunking improved retrieval precision by 35%. 200+ GitHub stars.',
+    desc: 'Proof-of-concept for clinical voice query systems. LangChain + FAISS + LLaMA3 with sub-second latency via Groq Whisper. Directly applicable to diagnostic assistant workflows. Semantic chunking improved retrieval precision by 35%.',
     stack: ['Python', 'LangChain', 'FAISS', 'Groq Whisper', 'LLaMA3', 'Gradio'],
     link: 'https://github.com/divyaannsh/voicebotllm',
     span: 7,
