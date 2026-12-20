@@ -11,7 +11,7 @@ const INTENTS = [
   {
     id: 'cardiox',
     keys: ['cardiox', 'ecg', 'arrhythmia', 'heart', 'deckmount', 'medical device', 'clinical'],
-    a: "CardioX is a 12-lead ECG desktop platform he's the primary developer of at Deckmount — 585 of 779 commits on a 130K-line app. It detects 60+ arrhythmia / incident types, validated on 1.2 million ECGs, agreeing with GE 12SL at 99.0% HR, 97.3% QRS, 96.4% QTc.",
+    a: "CardioX is a 12-lead ECG desktop platform he's the primary developer of at Deckmount — 585 of 779 commits on a 130K-line app. It has 55 cardiologist-approved findings, evaluated on 1.2 million ECGs, agreeing with GE 12SL at 99.0% HR, 97.3% QRS, 96.4% QTc.",
   },
   {
     id: 'trueskin',

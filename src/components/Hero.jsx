@@ -5,7 +5,7 @@ import { profile } from '../data/portfolio';
 
 const TERMINAL_LINES = [
   { delay: 0,    text: '~/divyansh — selected work', color: '#86d9c3' },
-  { delay: 550,  text: 'CardioX — 12-lead ECG platform · 1.2M ECGs validated', color: '#86d9c3' },
+  { delay: 550,  text: 'CardioX — 12-lead ECG platform · 1.2M ECGs evaluated', color: '#86d9c3' },
   { delay: 1200, text: 'TrueSkin — webcam health pre-screening · live', color: '#969ba6' },
   { delay: 1850, text: 'TriageFlow — multi-agent clinical intake · grounded', color: '#aeb2f0' },
   { delay: 2500, text: 'SiteSmith — Hinglish voice agent → live website', color: '#e7a6b2' },
@@ -76,7 +76,7 @@ export default function Hero() {
         <p className={styles.desc}>
           I build AI and software where mistakes are expensive — LLM agents that are
           rules-first and grounding-checked, and medical-device software. Primary developer of CardioX, a 12-lead ECG
-          platform validated on 1.2 million ECGs.
+          platform evaluated on 1.2 million ECGs.
         </p>
         <div className={styles.btns}>
           <a href="#projects" className={styles.btnPrimary}>
@@ -89,8 +89,8 @@ export default function Hero() {
         <div className={styles.stats}>
           {[
             { num: '130K', label: 'Lines Owned' },
-            { num: '60+', label: 'Arrhythmia Types' },
-            { num: '1.2M', label: 'ECGs Validated' },
+            { num: '55', label: 'Clinical Findings' },
+            { num: '1.2M', label: 'ECGs Evaluated' },
             { num: '1.5 yr', label: 'Shipping' },
           ].map(s => (
             <div key={s.label} className={styles.statBox}>
