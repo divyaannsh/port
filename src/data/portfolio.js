@@ -71,6 +71,7 @@ export const profile = {
 export const projects = [
   {
     name: 'CardioX ECG Monitor',
+    cover: '/covers/cardiox.svg',
     cat: 'Medical-Grade Clinical Software',
     desc: 'Production · IEC 62304 Compliant · 3 Hospital Deployments\nProduction 12-lead ECG monitoring system shipped to 3 hospitals. 130K-line app (585 of 779 commits): real-time Pan-Tompkins QRS detection, 55 cardiologist-approved findings, PQRST delineation, HRV analysis, Holter 24h monitoring, 5 clinical PDF layouts, 12-lead synthesis via Einthoven\'s Law, and AWS Lambda license auth with hardware binding.',
     stack: ['Python', 'PyQt5', 'SciPy', 'AWS Lambda', 'PostgreSQL', 'Matplotlib'],
@@ -89,6 +90,7 @@ export const projects = [
   // ── Applied AI ──
   {
     name: 'SiteSmith',
+    cover: '/covers/sitesmith.webp',
     cat: 'Applied AI — Multi-Agent Voice App',
     desc: 'A shop owner talks for two minutes in Hinglish or English, by voice or text, and gets a live website. A 10-agent pipeline (conversation, retriever, copywriter, designer, planner, photographer, builder, QA, deployer, editor) builds the site, scores it out of 100 and publishes it. The LLM handles the conversation, the copy and edits. Code handles design, build and QA. The conversation runs on Claude or a local Ollama model with zod-validated structured output. Code checks every extracted fact and only starts a build when the owner says yes and nothing required is missing. With no API key, a rule-based engine takes over, so the public demo costs nothing to run. The generated sites are self-contained, run under a strict Content-Security-Policy and include a 3D service carousel, an open-now badge and a WhatsApp enquiry form. You can edit a live site by voice ("button laal karo").',
     stack: ['TypeScript', 'Node.js', 'React 19', 'Claude API', 'Ollama', 'zod', 'BM25 RAG', 'Web Speech API'],
@@ -105,6 +107,7 @@ export const projects = [
   },
   {
     name: 'TowerPulse AI',
+    cover: '/covers/towerpulse.webp',
     cat: 'Applied AI — Text-to-SQL',
     desc: 'Natural-language exception reports for telecom tower operations, built to replace manual Power BI filtering. You ask "which Delhi sites missed SLA last month?" and an LLM writes the SQL. A validation layer allows SELECT only, blocks any column that is not in the schema, runs an EXPLAIN pre-check and logs every query. An exception engine then flags SLA breaches, energy overruns and colocation shortfalls, and the report ends with a plain-language summary and the ₹ impact.',
     stack: ['Python', 'Groq', 'LLaMA 3', 'SQLite', 'Streamlit'],
@@ -116,6 +119,7 @@ export const projects = [
   },
   {
     name: 'VoiceScribe',
+    cover: '/covers/voicescribe.svg',
     cat: 'Medical AI — Voice to SOAP Notes',
     desc: 'A doctor dictates and VoiceScribe returns a structured SOAP note. Groq Whisper transcribes the audio, LLaMA 3 extracts the fields, and a fuzzy-match grounding check flags any field it cannot find in the transcript, so a made-up drug or dose is shown to the reviewer instead of slipping into the note.',
     stack: ['Python', 'Groq Whisper', 'LLaMA 3', 'Gradio'],
@@ -126,6 +130,7 @@ export const projects = [
   },
   {
     name: 'Reel',
+    cover: '/covers/reel.svg',
     cat: 'On-Device AI — Browser Video Editor',
     desc: 'A multi-track video editor that runs entirely in the browser, with no server or account. ffmpeg.wasm handles trimming, effects and MP4 export. Whisper runs on device through transformers.js for auto captions, including real Devanagari, and for auto B-roll matched to what the speaker says. Captions are drawn with the browser\'s text engine because FFmpeg drawtext breaks Hindi matras.',
     stack: ['TypeScript', 'React', 'ffmpeg.wasm', 'transformers.js', 'Whisper'],
@@ -137,6 +142,7 @@ export const projects = [
   // ── Client work ──
   {
     name: 'Rajindra Air Conditioner',
+    cover: '/covers/rajindra.webp',
     cat: 'Client Work — Industrial Manufacturing',
     desc: 'Website for an ISO-certified industrial water-chiller maker (Greater Noida, since 1997) that supplies IITs, national labs and PSUs. A chiller selector recommends a model from the instrument\'s heat load with a 20% margin. An installation map and a sector filter show 51 reference installs across 22 cities. A Government & PSU page lists GeM, Udyam and ISO details for tender buyers. Spec sheets and the company-profile PDF are generated from the site data, and an in-browser assistant answers only from that data. Ships as a static Next.js export, so no server is needed.',
     stack: ['Next.js 15', 'TypeScript', 'Tailwind CSS 4', 'Framer Motion'],
@@ -154,6 +160,7 @@ export const projects = [
   },
   {
     name: 'Sociapa Ads Dashboard',
+    cover: '/covers/sociapa.webp',
     cat: 'Client Work — AdTech SaaS',
     desc: 'Multi-client ad analytics platform for Sociapa, a digital-marketing agency. Campaign data comes from Meta, Google Ads and LinkedIn, by Excel upload or a nightly sync. Each client gets spend, CPM, CPC, ROAS, funnel, budget pacing, heatmap and cross-platform views. Access is role-based (admin, manager, viewer and a client portal), with bcrypt passwords, HTTP-only cookie sessions and an audit log. It also sends scheduled PDF and email reports and has CRM modules for leads, proposals and invoices.',
     stack: ['Next.js 14', 'MongoDB', 'Recharts', 'ApexCharts', 'Nodemailer', 'jsPDF', 'SheetJS'],
@@ -171,6 +178,7 @@ export const projects = [
   },
   {
     name: 'Luxor',
+    cover: '/covers/luxor.webp',
     cat: 'Client Work — Corporate Website',
     desc: 'Corporate website for Luxor, a writing-instruments and stationery brand, delivered for the Sociapa agency. It is a Next.js site with a 5-language switcher and a product catalogue across 8 categories (pens, highlighters, markers, notebooks, art & hobby and more), with category listings and product pages. It also has an e-catalogue PDF viewer, media and art-gallery pages, and a careers form with résumé upload. Moved it off its legacy Express/MongoDB backend to a frontend-only build with local product data. Pages load faster with Next/Image (WebP/AVIF) and lazy-loaded third-party scripts.',
     stack: ['Next.js', 'React', 'GSAP', 'Sass', 'Bootstrap', 'react-pdf'],
@@ -186,6 +194,7 @@ export const projects = [
   },
   {
     name: 'Clinical RAG Voice Bot',
+    cover: '/covers/ragbot.svg',
     cat: 'Medical AI / NLP',
     desc: 'Proof-of-concept for clinical voice query systems. LangChain + FAISS + LLaMA3 with sub-second latency via Groq Whisper. Directly applicable to diagnostic assistant workflows. Semantic chunking improved retrieval precision by 35%.',
     stack: ['Python', 'LangChain', 'FAISS', 'Groq Whisper', 'LLaMA3', 'Gradio'],
@@ -195,6 +204,7 @@ export const projects = [
   },
   {
     name: 'TriageFlow 🏥',
+    cover: '/covers/triageflow.svg',
     cat: 'Medical AI / Multi-Agent',
     desc: 'Multi-agent clinical intake assistant built with LangGraph + Groq. Takes free-text patient intake and produces a grounding-audited draft referral note — with a conditional urgent/routine branch visible to the reviewer at every step. 5-agent pipeline: symptom extraction → urgency classification (rules-first) → drug interaction check (pure Python, no LLM) → referral drafting → grounding audit via difflib SequenceMatcher.',
     stack: ['LangGraph', 'Groq', 'LLaMA3', 'Gradio', 'Python', 'difflib'],
@@ -205,6 +215,7 @@ export const projects = [
   },
   {
     name: 'TrueSkin Clinical Platform',
+    cover: '/covers/trueskin.webp',
     cat: 'Clinical AI · Full-Stack Platform',
     desc: 'Zero-hardware, browser-based clinical pre-screening platform — live on Render. Patients complete a 3-module intake in under 5 minutes using only a webcam. EfficientNet-B0 skin disease classifier (5 conditions, 70.6% accuracy on Fitzpatrick17k + HAM10000 + DDI). rPPG CHROM/POS pipeline via WebRTC: BPM, HRV RMSSD, breathing rate, autonomic stress index. Sleep apnea STOP-BANG + retrognathia jaw angle (MediaPipe FaceLandmarker) + neck circumference via credit card calibration. FastAPI backend · Supabase · Twilio OTP · Docker on Render.',
     stack: ['PyTorch', 'EfficientNet', 'MediaPipe', 'FastAPI', 'React 19', 'Supabase', 'Twilio', 'Docker'],
@@ -222,6 +233,7 @@ export const projects = [
   },
   {
     name: 'SmartFlow AI',
+    cover: '/covers/smartflow.webp',
     cat: 'Full-Stack SaaS',
     desc: 'Project management suite with Role-Based Access Control, multi-layered JWT security, automated task lifecycles, and SQLite storage. 99.9% uptime on Vercel + Railway CI/CD.',
     stack: ['TypeScript', 'React', 'Node.js', 'SQLite', 'JWT', 'Railway'],
@@ -232,6 +244,7 @@ export const projects = [
   },
   {
     name: 'Multi-Lingual Review Analyzer',
+    cover: '/covers/reviews.svg',
     cat: 'AI / NLP / RAG',
     desc: 'Multilingual RAG system analyzing customer reviews in Hindi, Marathi, Tamil & English using LaBSE embeddings and FAISS vector search. Pre-LLM sentiment classification with Gradio UI.',
     stack: ['LaBSE', 'FAISS', 'LangChain', 'Gradio', 'scikit-learn'],
@@ -241,6 +254,7 @@ export const projects = [
   },
   {
     name: 'Object Detection App',
+    cover: '/covers/objectify.svg',
     cat: 'Computer Vision',
     desc: 'Real-time object detection with TensorFlow, live camera feed, bounding box visualization, and interactive threshold tuning UI.',
     stack: ['TensorFlow', 'Python', 'OpenCV', 'React'],
@@ -250,6 +264,7 @@ export const projects = [
   },
   {
     name: 'Farmer Dashboard',
+    cover: '/covers/farmer.svg',
     cat: 'Client Work — AgriTech 🇦🇺',
     desc: 'Built for an Australian client. Real-time agricultural alerts, moisture control, expert consultations via chat/video, community forum, mobile extension locator. Live on Vercel.',
     stack: ['React.js', 'Tailwind', 'Node.js', 'Vercel'],
@@ -260,6 +275,7 @@ export const projects = [
   },
   {
     name: 'Sociatree',
+    cover: '/covers/sociatree.webp',
     cat: 'Link-in-Bio SaaS',
     desc: 'Full-stack SaaS with merchant storefront, Stripe payment reconciliation, real-time analytics via Chart.js, drag-and-drop profile customizer. 95+ Lighthouse score.',
     stack: ['React.js', 'MongoDB', 'Stripe', 'Chart.js', 'Redux'],
@@ -270,6 +286,7 @@ export const projects = [
   },
   {
     name: 'Blinkit Sales Dashboard',
+    cover: '/covers/blinkit.webp',
     cat: 'Data Analytics',
     desc: 'Interactive retail analytics dashboard — sales by product/outlet attributes, location trends, statistical analysis. Built with Plotly/Dash for live, stakeholder-ready exploration.',
     stack: ['Python', 'Plotly', 'Pandas', 'Dash', 'NumPy'],
@@ -279,6 +296,7 @@ export const projects = [
   },
   {
     name: 'AtlasBazaar',
+    cover: '/covers/atlasbazaar.webp',
     cat: 'E-Commerce Platform',
     desc: 'Full-featured shopping platform — auth, multiple filters, cart management, wishlist, address management, coupon discounts, and checkout.',
     stack: ['React.js', 'Redux Toolkit', 'Tailwind CSS', 'Node.js'],
@@ -288,6 +306,7 @@ export const projects = [
   },
   {
     name: 'Ochi Design Clone',
+    cover: '/covers/ochi.webp',
     cat: 'Creative Development',
     desc: 'Award-winning design clone with Framer Motion and Locomotive Scroll for unparalleled smooth scrolling. Captivating transitions and a mesmerizing user journey.',
     stack: ['React.js', 'Framer Motion', 'Locomotive Scroll'],
@@ -401,6 +420,7 @@ export const testimonials = [
 export const caseStudies = [
   {
     name: 'CardioX',
+    cover: '/covers/cardiox.svg',
     cat: '12-lead ECG platform · Deckmount Electronics · IEC 62304',
     accent: '#86d9c3',
     summary: 'Desktop ECG platform that acquires, filters, interprets and reports 12-lead ECGs.',
@@ -418,6 +438,7 @@ export const caseStudies = [
   },
   {
     name: 'TrueSkin',
+    cover: '/covers/trueskin.webp',
     cat: 'Camera health pre-screening · Live',
     accent: '#aeb2f0',
     summary: 'A 5-minute webcam check: heart and breathing rate, skin screening and sleep-apnea risk, with no wearable.',
@@ -435,6 +456,7 @@ export const caseStudies = [
   },
   {
     name: 'TriageFlow',
+    cover: '/covers/triageflow.svg',
     cat: 'Multi-agent clinical intake · LangGraph',
     accent: '#e6c38f',
     summary: 'Turns free-text patient intake into a referral draft where every claim is checked against the source.',
@@ -452,6 +474,7 @@ export const caseStudies = [
   },
   {
     name: 'SiteSmith',
+    cover: '/covers/sitesmith.webp',
     cat: 'Hinglish voice agent → live website · Hackathon',
     accent: '#e7a6b2',
     summary: 'A shop owner talks for two minutes in Hinglish and gets a live, premium website with a WhatsApp enquiry form.',

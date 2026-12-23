@@ -1,0 +1,460 @@
+// Redesigned portfolio. All content comes from ../data/portfolio.js.
+import { useEffect, useRef, useState } from 'react';
+import { experience, projects, hackathons, skills, testimonials, caseStudies, profile } from '../data/portfolio';
+import { initFx, toast, confetti, setTheme, THEMES, reduceMotion } from './fx';
+
+const Arrow = () => <svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" /></svg>;
+const Learn = ({ href, children, ...rest }) => (
+  <a className="learn" href={href} {...rest}>{children} <span className="learn-arrow"><Arrow /></span></a>
+);
+const ext = (url) => /^https?:/.test(url || '');
+const first = profile.name.split(' ')[0];
+
+/* project categories for the filter */
+const tagOf = (p) => {
+  const c = p.cat.toLowerCase();
+  const t = [];
+  if (/\bai\b|nlp|rag|vision|agent/.test(c)) t.push('ai');
+  if (/medical|clinical/.test(c)) t.push('health');
+  if (/client/.test(c)) t.push('client');
+  if (!t.length || /saas|e-commerce|full-stack|creative|analytics/.test(c)) t.push('build');
+  return t;
+};
+const FILTERS = [['all', 'All'], ['ai', 'Applied AI'], ['health', 'Healthcare'], ['client', 'Client work'], ['build', 'Products & web']];
+
+/* ================= shell ================= */
+function ThemeBar() {
+  const [cur, setCur] = useState(() => document.documentElement.dataset.theme || 'obsidian');
+  useEffect(() => {
+    const h = () => setCur(document.documentElement.dataset.theme);
+    window.addEventListener('themechange', h);
+    return () => window.removeEventListener('themechange', h);
+  }, []);
+  return (
+    <div className="themes" aria-label="Colour theme">
+      {THEMES.map(([t, n]) => (
+        <button key={t} className="theme-dot" data-t={t} aria-pressed={cur === t} aria-label={n} onClick={(e) => setTheme(t, e)}>
+          <span className="tip">{n}</span>
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function Nav() {
+  const [open, setOpen] = useState(false);
+  useEffect(() => { document.body.classList.toggle('menu-open', open); }, [open]);
+  const links = [['#work', 'Work'], ['#experience', 'Experience'], ['#projects', 'Projects'], ['#skills', 'Skills'], ['#contact', 'Contact']];
+  return (
+    <>
+      <header className="nav-wrap">
+        <nav className="nav" id="nav" aria-label="Main">
+          <a href="#top" className="logo" aria-label="Home"><span className="logo-mark" /><span>{first}<b>.</b></span></a>
+          <ul className="menu">
+            {links.map(([h, l]) => <li key={h}><a className="menu-link" href={h}>{l}</a></li>)}
+          </ul>
+          <a href={profile.resume} className="btn btn-sm btn-light magnetic nav-cta" download><span>Résumé</span></a>
+          <button className="burger" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}><i /><i /></button>
+        </nav>
+      </header>
+      <div className={'mnav' + (open ? ' open' : '')} aria-hidden={!open}>
+        <nav aria-label="Mobile">
+          {links.map(([h, l], i) => <a key={h} href={h} style={{ '--i': i }} onClick={() => setOpen(false)}>{l}</a>)}
+          <a href={profile.resume} download style={{ '--i': links.length }} onClick={() => setOpen(false)}>Résumé ↓</a>
+        </nav>
+      </div>
+    </>
+  );
+}
+
+/* ================= hero ================= */
+const SWAP = ['LLM agents', 'clinical software', 'RAG systems', 'voice AI', 'full-stack products'];
+function Hero() {
+  const [inn, setIn] = useState(false);
+  const [i, setI] = useState(0);
+  const [phase, setPhase] = useState('');
+  useEffect(() => {
+    const t = setTimeout(() => setIn(true), 60);
+    if (reduceMotion()) return () => clearTimeout(t);
+    const iv = setInterval(() => {
+      setPhase('out');
+      setTimeout(() => { setI((x) => (x + 1) % SWAP.length); setPhase('pre'); requestAnimationFrame(() => requestAnimationFrame(() => setPhase(''))); }, 520);
+    }, 2600);
+    return () => { clearTimeout(t); clearInterval(iv); };
+  }, []);
+  let w = 0;
+  const words = (txt) => txt.split(' ').map((x) => <span key={w} className="word" style={{ '--i': w++ }}>{x}</span>);
+  return (
+    <section className="hero" id="top">
+      <div className="container hero-grid">
+        <div className="hero-copy">
+          <a href="#contact" className="pill reveal"><span className="pulse-dot" /><span className="shimmer-organic">Open to SDE & AI engineer roles</span><svg viewBox="0 0 16 16" className="pill-arrow"><path d="M5 3l5 5-5 5" /></svg></a>
+          <h1 className={'headline' + (inn ? ' is-in' : '')}>
+            <span className="split">{words('I build')}</span>
+            <span className="swap-wrap word" style={{ '--i': 2.5 }}><span className={'swap ' + phase}>{SWAP[i]}</span></span>
+            <span className="split"><span className="word" style={{ '--i': 4 }}><em className="shimmer">people trust.</em></span></span>
+          </h1>
+          <p className="lead reveal" style={{ '--d': '.5s' }}>
+            I’m <b>{profile.name}</b>, a software engineer in {profile.location}. I ship <b>medical-device software used in hospitals</b> and <b>LLM agents with guardrails</b>, from signal processing to the UI.
+          </p>
+          <div className="cta-row reveal" style={{ '--d': '.65s' }}>
+            <a href="#work" className="btn btn-primary magnetic"><span>See my work</span><Arrow /></a>
+            <Learn href={profile.resume} download>Download résumé</Learn>
+          </div>
+          <div className="hero-social reveal" style={{ '--d': '.8s' }}>
+            <a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a href={`mailto:${profile.email}`}>Email ↗</a>
+          </div>
+        </div>
+        <div className="hero-visual reveal" style={{ '--d': '.3s' }}>
+          <div className="portrait" data-tilt data-tilt-max="10">
+            <div className="orbit o1"><i /></div><div className="orbit o2"><i /></div>
+            <div className="portrait-frame"><img src={profile.photo} alt={profile.name} width="340" height="420" /><div className="glare" /></div>
+            <div className="float f1"><span className="f-ico gm">♥</span><div><b>1.2M ECGs</b><small>evaluated on CardioX</small></div></div>
+            <div className="float f2"><span className="f-ico wa">✓</span><div><b>3 hospitals</b><small>500+ patients a day</small></div></div>
+            <div className="float f3"><b>10-agent</b><small>SiteSmith voice → website</small></div>
+          </div>
+        </div>
+      </div>
+      <div className="marquee" aria-hidden="true"><div className="marquee-track">
+        {[0, 1].map((k) => ['Python', 'PyQt5', 'LangGraph', 'RAG', 'Claude API', 'Whisper', 'React', 'TypeScript', 'Node.js', 'FastAPI', 'AWS', 'HL7', 'IEC 62304'].map((t) => [<span key={k + t}>{t}</span>, <span key={k + t + 's'}>✦</span>]))}
+      </div></div>
+    </section>
+  );
+}
+
+function Stats() {
+  const s = [['1.2', 'M', 'ECGs evaluated on CardioX'], ['99.0', '%', 'HR agreement vs GE 12SL'], ['130', 'K', 'lines in a production app'], ['3', '', 'hospitals, 500+ patients/day']];
+  return (
+    <section className="stats container">
+      {s.map(([n, u, l], k) => (
+        <div className="stat reveal" key={l} style={{ '--d': `${k * 0.1}s` }}><span className="num" data-count={n}>0</span><span className="unit">{u}</span><p>{l}</p></div>
+      ))}
+    </section>
+  );
+}
+
+/* ================= case studies ================= */
+function CaseStudies() {
+  return (
+    <section className="section container" id="work">
+      <div className="section-head reveal"><span className="eyebrow">Selected work</span><h2>Problems I’ve <em>actually solved</em>.</h2><p>Problem → what I built → the hard part → the result.</p></div>
+      <div className="cases">
+        {caseStudies.map((c, k) => (
+          <article className="case-card spot reveal" key={c.name} style={{ '--acc': c.accent }}>
+            <div className="cc-head">
+              <span className="cc-n">0{k + 1}</span>
+              <div><h3>{c.name}</h3><p className="cc-cat">{c.cat}</p></div>
+              {c.link ? <a className="btn btn-ghost btn-sm" href={c.link} target="_blank" rel="noopener noreferrer">{c.linkLabel || 'Open ↗'}</a> : <span className="cc-note">{c.linkNote}</span>}
+            </div>
+            <div className={c.cover ? 'cc-intro' : undefined}>
+              <p className="cc-sum">{c.summary}</p>
+              {c.cover && <figure className="cc-cover"><img src={c.cover} alt={`${c.name} preview`} loading="lazy" decoding="async" width="960" height="600" /></figure>}
+            </div>
+            <div className="cc-grid">
+              <div><h4>Problem</h4><p>{c.problem}</p></div>
+              <div><h4>What I built</h4><p>{c.built}</p></div>
+              <div><h4>The hard part</h4><p>{c.hard}</p></div>
+            </div>
+            <div className="cc-metrics">{c.metrics.map((m) => <div key={m.label}><strong>{m.num}</strong><span>{m.label}</span></div>)}</div>
+            <div className="chips">{c.stack.map((s) => <span key={s}>{s}</span>)}</div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/* ================= experience ================= */
+function Experience() {
+  const [open, setOpen] = useState(0);
+  return (
+    <section className="section container" id="experience">
+      <div className="section-head reveal"><span className="eyebrow">Experience</span><h2>Where I’ve <em>been building</em>.</h2></div>
+      <ol className="timeline">
+        <div className="tl-line"><i className="tl-fill" /></div>
+        {experience.map((e, k) => (
+          <li className="tl-item reveal" key={e.company}>
+            <span className="tl-dot" />
+            <span className="tl-when">{e.period} · {e.location}</span>
+            <div className="tl-top">
+              <div><h3>{e.role}</h3><p className="tl-org">{e.company}</p></div>
+              {e.impact && <div className="tl-impact"><strong>{e.impact.num}</strong><span>{e.impact.label}</span></div>}
+            </div>
+            <p>{e.desc}</p>
+            <div className="chips">{e.tags.map((t) => <span key={t}>{t}</span>)}</div>
+            <button className="q exp-toggle" aria-expanded={open === k} onClick={() => setOpen(open === k ? -1 : k)}>
+              {open === k ? 'Hide details' : `Show ${e.highlights.length} highlights`}<span className="plus" />
+            </button>
+            <div className="a"><div><ul className="checks exp-list">{e.highlights.map((h) => <li key={h}>{h}</li>)}</ul></div></div>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+/* ================= projects ================= */
+function Projects() {
+  const [f, setF] = useState('all');
+  const [sel, setSel] = useState(null);
+  const dlg = useRef(null);
+  const bar = useRef(null);
+  const [pill, setPill] = useState({ w: 0, x: 0 });
+  const list = projects.map((p) => ({ ...p, tags: tagOf(p) }));
+  const count = (k) => (k === 'all' ? list.length : list.filter((p) => p.tags.includes(k)).length);
+
+  useEffect(() => {
+    const move = () => { const b = bar.current && bar.current.querySelector('[aria-selected="true"]'); if (b) setPill({ w: b.offsetWidth, x: b.offsetLeft - 4 }); };
+    move(); window.addEventListener('resize', move);
+    return () => window.removeEventListener('resize', move);
+  }, [f]);
+  useEffect(() => {
+    const d = dlg.current; if (!d) return;
+    if (sel && !d.open) { d.showModal(); document.body.classList.add('menu-open'); }
+    if (!sel && d.open) d.close();
+  }, [sel]);
+  const close = () => {
+    const d = dlg.current; d.classList.add('closing');
+    setTimeout(() => { d.classList.remove('closing'); setSel(null); document.body.classList.remove('menu-open'); }, 280);
+  };
+  const pick = (k) => {
+    if (document.startViewTransition && !reduceMotion()) document.startViewTransition(() => setF(k)); else setF(k);
+  };
+
+  return (
+    <section className="section container" id="projects">
+      <div className="section-head reveal"><span className="eyebrow">Projects</span><h2>Everything <em>I’ve shipped</em>.</h2><p>Click any project for details.</p></div>
+      <div className="filters-row reveal">
+        <div className="filters" ref={bar} role="tablist" aria-label="Filter projects">
+          {FILTERS.map(([k, l]) => <button key={k} role="tab" aria-selected={f === k} onClick={() => pick(k)}>{l}<sup>{count(k)}</sup></button>)}
+          <span className="filter-pill" style={{ width: pill.w, transform: `translateX(${pill.x}px)` }} />
+        </div>
+      </div>
+      <div className="projects">
+        {list.filter((p) => f === 'all' || p.tags.includes(f)).map((p) => (
+          <article key={p.name} className="project spot" style={{ '--acc': p.accent, viewTransitionName: 'p-' + p.name.replace(/[^a-z0-9]/gi, '') }}
+            tabIndex={0} role="button" aria-label={`Open ${p.name}`} onClick={() => setSel(p)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSel(p); } }}>
+            <div className={'p-art acc-art' + (p.cover ? ' has-cover' : '')}>
+              {p.cover && <img className="p-cover" src={p.cover} alt="" loading="lazy" decoding="async" width="960" height="600" />}
+              <span className="p-kind">{p.cat.split('—')[0].trim()}</span>
+              {p.isLive && <span className="live-dot">● Live</span>}
+              {!p.cover && <b>{p.name}</b>}
+              {!p.cover && p.badge && <span className="p-stat">{p.badge.replace(/^\S+\s/, '')}</span>}
+            </div>
+            <div className="p-body">
+              {p.cover && <h3>{p.name}</h3>}
+              {p.cover && p.badge && <p className="p-badge">{p.badge.replace(/^\S+\s/, '')}</p>}
+              <p>{p.desc.split('\n').pop().split('. ')[0]}.</p>
+              <div className="chips">{p.stack.slice(0, 4).map((s) => <span key={s}>{s}</span>)}</div>
+              <span className="p-open">Details <span className="learn-arrow"><Arrow /></span></span>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <dialog className="case" ref={dlg} onCancel={(e) => { e.preventDefault(); close(); }} onClick={(e) => { if (e.target === dlg.current) close(); }} aria-label={sel ? sel.name : 'Project'}>
+        {sel && (
+          <>
+            <button className="case-close" onClick={close} aria-label="Close">✕</button>
+            <div className={'case-art acc-art' + (sel.cover ? ' has-cover' : '')} style={{ '--acc': sel.accent }}>
+              {sel.cover ? <img className="p-cover" src={sel.cover} alt={`${sel.name} preview`} decoding="async" width="960" height="600" /> : <b>{sel.name}</b>}
+            </div>
+            <div className="case-body">
+              <span className="case-kind">{sel.cat}</span>
+              <h2>{sel.name}</h2>
+              {sel.badge && <p className="case-role">{sel.badge}</p>}
+              {sel.stats && <div className="case-stats">{sel.stats.map((s) => <div key={s.label}><strong>{s.num}</strong><span>{s.label}</span></div>)}</div>}
+              {sel.desc.split('\n').map((para) => <p className="case-p" key={para}>{para}</p>)}
+              <div className="chips">{sel.stack.map((s) => <span key={s}>{s}</span>)}</div>
+              <div className="case-actions">
+                {ext(sel.link) && <a className="btn btn-primary" href={sel.link} target="_blank" rel="noopener noreferrer"><span>{/github/.test(sel.link) ? 'View code' : 'Open live'}</span><Arrow /></a>}
+                <a className="btn btn-ghost" href="#contact" onClick={close}>Talk about this</a>
+              </div>
+            </div>
+          </>
+        )}
+      </dialog>
+    </section>
+  );
+}
+
+/* ================= hackathons, skills, testimonials ================= */
+function Hackathons() {
+  return (
+    <section className="section container">
+      <div className="section-head reveal"><span className="eyebrow">Hackathons & leadership</span><h2>Beyond <em>the day job</em>.</h2></div>
+      <div className="bento hack">
+        {hackathons.map((h, k) => (
+          <article className="card spot reveal" data-tilt data-tilt-max="5" key={h.name} style={{ '--d': `${k * 0.08}s`, '--acc': h.color }}>
+            <span className="hk-badge">{h.badge}</span>
+            <h3>{h.name}</h3>
+            <p className="hk-org">{h.org} · {h.period}</p>
+            <p>{h.desc}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Skills() {
+  return (
+    <section className="section container" id="skills">
+      <div className="section-head reveal"><span className="eyebrow">Skills</span><h2>The <em>toolbox</em>.</h2></div>
+      <div className="skills">
+        {skills.map((g, k) => (
+          <div className="skill-group reveal" key={g.label} style={{ '--d': `${(k % 2) * 0.08}s`, '--acc': g.color }}>
+            <h3>{g.label.replace('// ', '')}</h3>
+            <ul className="skill-list">
+              {g.items.map((s) => (
+                <li key={s.name}><span>{s.name}</span><span className="dots" aria-label={`${s.level} of 5`}>{[1, 2, 3, 4, 5].map((d) => <i key={d} className={d <= s.level ? 'on' : ''} style={{ '--k': d }} />)}</span></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Testimonials() {
+  return (
+    <section className="section container">
+      <div className="section-head reveal"><span className="eyebrow">Kind words</span><h2>What clients <em>say</em>.</h2></div>
+      <div className="quotes">
+        {testimonials.map((t, k) => (
+          <figure className="quote card spot reveal" key={t.author} style={{ '--d': `${k * 0.08}s` }}>
+            <span className="q-mark" aria-hidden="true">“</span>
+            <blockquote>{t.text}</blockquote>
+            <figcaption><span className="q-av">{t.author[0]}</span><span><b>{t.author}</b><small>{t.role.replace('// ', '')}</small></span></figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/* ================= contact ================= */
+function Contact() {
+  const [form, setForm] = useState({ name: '', reply: '', msg: '' });
+  const [errs, setErrs] = useState({});
+  const [state, setState] = useState('');
+  const [reason, setReason] = useState('Job opportunity');
+  const [copied, setCopied] = useState(false);
+  const btn = useRef(null);
+  const fields = useRef({});
+
+  const shake = (k) => { const el = fields.current[k]; if (!el) return; el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); };
+  const send = (via) => (e) => {
+    e.preventDefault();
+    const er = { name: !form.name.trim(), msg: !form.msg.trim() };
+    setErrs(er);
+    if (er.name || er.msg) { Object.keys(er).filter((k) => er[k]).forEach(shake); toast('A couple of details missing', 'Please add your name and a message.', { type: 'err' }); return; }
+    const text = `Hi ${first}, I'm ${form.name.trim()}.\nReason: ${reason}${form.reply.trim() ? `\nReach me at: ${form.reply.trim()}` : ''}\n\n${form.msg.trim()}`;
+    setState('loading');
+    setTimeout(() => {
+      setState('done');
+      const r = btn.current.getBoundingClientRect(); confetti(r.left + r.width / 2, r.top + r.height / 2);
+      toast(via === 'wa' ? 'Opening WhatsApp ✓' : 'Opening your email app ✓', 'Your message is ready to send.');
+      const url = via === 'wa'
+        ? `https://wa.me/${profile.whatsapp}?text=${encodeURIComponent(text)}`
+        : `mailto:${profile.email}?subject=${encodeURIComponent(reason + ' — ' + form.name.trim())}&body=${encodeURIComponent(text)}`;
+      window.open(url, via === 'wa' ? '_blank' : '_self', 'noopener');
+      setTimeout(() => setState(''), 2600);
+    }, 900);
+  };
+  const field = (k, label, props = {}) => (
+    <div className={'field' + (errs[k] ? ' error' : '')} ref={(el) => (fields.current[k] = el)}>
+      {props.textarea
+        ? <textarea id={'c-' + k} placeholder=" " rows="4" value={form[k]} onChange={(e) => { setForm({ ...form, [k]: e.target.value }); setErrs({ ...errs, [k]: false }); }} />
+        : <input id={'c-' + k} placeholder=" " value={form[k]} autoComplete={props.ac} onChange={(e) => { setForm({ ...form, [k]: e.target.value }); setErrs({ ...errs, [k]: false }); }} />}
+      <label htmlFor={'c-' + k}>{label}</label>
+      {!props.textarea && <button type="button" className="clear" aria-label="Clear" onClick={() => setForm({ ...form, [k]: '' })}>×</button>}
+      {props.err && <span className="err-msg">{props.err}</span>}
+    </div>
+  );
+  return (
+    <section className="section container" id="contact">
+      <div className="contact-card reveal">
+        <div className="contact-copy">
+          <span className="eyebrow">Contact</span>
+          <h2>Let’s build <em>something</em>.</h2>
+          <p>Hiring, a project, or just a question. I usually reply the same day.</p>
+          <ul className="contact-list">
+            <li><span>✉️</span><div><b>Email</b>
+              <button className={'copy-btn' + (copied ? ' copied' : '')} type="button" onClick={async () => { try { await navigator.clipboard.writeText(profile.email); } catch (_) {} setCopied(true); toast('Email copied', profile.email); setTimeout(() => setCopied(false), 1800); }}>
+                <span className="copy-ico"><svg className="i-copy" viewBox="0 0 16 16"><rect x="5" y="5" width="9" height="9" rx="2" /><path d="M11 5V3a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h2" /></svg><svg className="i-ok" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" /></svg></span>
+                <span>{profile.email}</span>
+              </button></div></li>
+            <li><span>📞</span><div><b>Call / WhatsApp</b><a href={`tel:${profile.phone}`}>{profile.phoneDisplay}</a></div></li>
+            <li><span>📍</span><div><b>Based in</b><p>{profile.location}</p></div></li>
+          </ul>
+          <div className="socials"><a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href={profile.resume} download>Résumé ↓</a></div>
+        </div>
+        <form className="lead-form" noValidate onSubmit={send('wa')}>
+          <div className="reason" role="radiogroup" aria-label="Reason">
+            {['Job opportunity', 'Freelance project', 'Just saying hi'].map((r) => (
+              <button type="button" role="radio" key={r} aria-checked={reason === r} className={reason === r ? 'on' : ''} onClick={() => setReason(r)}>{r}</button>
+            ))}
+          </div>
+          {field('name', 'Your name', { ac: 'name', err: 'Please enter your name' })}
+          {field('reply', 'Email or phone (optional)', { ac: 'email' })}
+          {field('msg', 'Message', { textarea: true, err: 'Please write a short message' })}
+          <div className="send-row">
+            <button ref={btn} className={'btn btn-primary submit magnetic ' + state} type="submit">
+              <span className="s-label">Send on WhatsApp</span><span className="s-spin" />
+              <svg className="s-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+            </button>
+            <button type="button" className="btn btn-ghost" onClick={send('mail')}>Send by email</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className="footer">
+      <div className="container">
+        <div className="big-word" aria-hidden="true"><span>{first.toUpperCase()}</span></div>
+        <div className="foot-row">
+          <span>© {new Date().getFullYear()} {profile.name}</span>
+          <span className="socials"><a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a><a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a><a href={profile.resume} download>Résumé</a></span>
+          <a href="#top" className="learn">Back to top <span className="learn-arrow up"><svg viewBox="0 0 16 16"><path d="M8 13V3M4 7l4-4 4 4" /></svg></span></a>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+/* ================= page ================= */
+export default function Portfolio({ children }) {
+  useEffect(() => initFx(), []);
+  return (
+    <>
+      <a className="skip" href="#main">Skip to content</a>
+      <div className="grain" aria-hidden="true" />
+      <div className="aurora" aria-hidden="true"><i /><i /><i /></div>
+      <div className="cursor-glow" aria-hidden="true" />
+      <div className="toasts" id="toasts" aria-live="polite" />
+      <Nav />
+      <main id="main">
+        <Hero />
+        <Stats />
+        <CaseStudies />
+        <Experience />
+        <Projects />
+        <Hackathons />
+        <Skills />
+        <Testimonials />
+        <Contact />
+      </main>
+      <Footer />
+      <ThemeBar />
+      {children}
+    </>
+  );
+}
