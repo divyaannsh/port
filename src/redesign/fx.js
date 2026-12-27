@@ -92,6 +92,60 @@ function countUp(el) {
   requestAnimationFrame(step);
 }
 
+/* ---------- text scramble: mono labels decode into place ---------- */
+const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*+=/<>';
+export function scramble(el, dur = 700) {
+  if (!el || reduceMotion() || el.dataset.busy) return;
+  const final = el.dataset.text || el.textContent;
+  el.dataset.text = final; el.dataset.busy = '1';
+  const t0 = performance.now();
+  const step = (t) => {
+    const k = clamp((t - t0) / dur, 0, 1), n = Math.floor(final.length * k);
+    let s = final.slice(0, n);
+    for (let i = n; i < final.length; i++) s += /\s/.test(final[i]) ? final[i] : GLYPHS[(Math.random() * GLYPHS.length) | 0];
+    el.textContent = s;
+    if (k < 1) requestAnimationFrame(step); else { el.textContent = final; delete el.dataset.busy; }
+  };
+  requestAnimationFrame(step);
+}
+
+/* ---------- custom cursor: dot follows the pointer, ring eases after it; the loop sleeps when the ring settles ---------- */
+function initCursor(on) {
+  const root = document.querySelector('.cursor');
+  if (!root || !fine() || reduceMotion()) return () => {};
+  const html = document.documentElement;
+  const ring = root.querySelector('.c-ring'), dot = root.querySelector('.c-dot'), label = root.querySelector('.c-label');
+  let x = 0, y = 0, rx = 0, ry = 0, raf = 0, live = false;
+  const loop = () => {
+    rx += (x - rx) * 0.2; ry += (y - ry) * 0.2;
+    ring.style.transform = `translate3d(${rx.toFixed(1)}px, ${ry.toFixed(1)}px, 0)`;
+    raf = Math.abs(x - rx) + Math.abs(y - ry) > 0.3 ? requestAnimationFrame(loop) : 0;
+  };
+  html.classList.add('has-cursor');
+  on(window, 'pointermove', (e) => {
+    if (e.pointerType && e.pointerType !== 'mouse') return;
+    x = e.clientX; y = e.clientY;
+    dot.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    if (!live) { live = true; rx = x; ry = y; root.classList.add('on'); }
+    if (!raf) raf = requestAnimationFrame(loop);
+  }, { passive: true });
+  on(document, 'pointerover', (e) => {
+    const t = e.target;
+    if (!t || !t.closest) return;
+    const field = t.closest('input, textarea, select');
+    const lab = !field && t.closest('[data-cursor]');
+    const link = !field && !lab && t.closest('a, button, [role="button"], [role="tab"], [role="radio"], label');
+    if (lab) label.textContent = lab.dataset.cursor;
+    root.classList.toggle('is-label', !!lab);
+    root.classList.toggle('is-link', !!link);
+    root.classList.toggle('is-text', !!field);
+  });
+  on(window, 'pointerdown', () => root.classList.add('is-down'));
+  on(window, 'pointerup', () => root.classList.remove('is-down'));
+  on(document, 'mouseout', (e) => { if (!e.relatedTarget) { live = false; root.classList.remove('on'); } });
+  return () => { html.classList.remove('has-cursor'); cancelAnimationFrame(raf); };
+}
+
 /* ---------- init all effects; returns a cleanup function ---------- */
 export function initFx() {
   const offs = [];
@@ -100,15 +154,46 @@ export function initFx() {
   // pause CSS loops when the tab is hidden
   on(document, 'visibilitychange', () => document.documentElement.classList.toggle('paused', document.hidden));
 
-  // reveal + counters
-  const show = (el) => { el.classList.add('in'); $$('[data-count]', el).forEach(countUp); };
+  // reveal + counters + label decode
+  const show = (el) => {
+    el.classList.add('in');
+    $$('[data-count]', el).forEach(countUp);
+    $$('[data-scramble-in]', el).forEach((s) => scramble(s, 800));
+  };
   const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { show(en.target); io.unobserve(en.target); } }),
     { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-  $$('.reveal, .big-word').forEach((el) => io.observe(el));
-  const safety = setTimeout(() => $$('.reveal:not(.in), .big-word:not(.in)').forEach((el) => {
+  $$('.reveal, .big-word, .sh').forEach((el) => io.observe(el));
+  const safety = setTimeout(() => $$('.reveal:not(.in), .big-word:not(.in), .sh:not(.in)').forEach((el) => {
     const r = el.getBoundingClientRect();
     if (r.top < window.innerHeight && r.bottom > 0) { show(el); io.unobserve(el); }
   }), 1200);
+
+  // marquees only run while on screen
+  const mio = new IntersectionObserver((es) => es.forEach((en) => en.target.classList.toggle('run', en.isIntersecting)));
+  $$('.marquee, .band').forEach((el) => mio.observe(el));
+
+  // nav: sliding pill under the section in view
+  const links = $$('.menu-link'), pill = document.querySelector('.menu-pill');
+  let cur = '';
+  const mark = (id) => {
+    cur = id;
+    let act = null;
+    links.forEach((a) => { const m = a.getAttribute('href') === '#' + id; a.classList.toggle('active', m); if (m) act = a; });
+    if (!pill) return;
+    if (act) { pill.style.width = act.offsetWidth + 'px'; pill.style.transform = `translateX(${act.offsetLeft}px)`; pill.classList.add('on'); }
+    else pill.classList.remove('on');
+  };
+  const sio = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) mark(en.target.id); }), { rootMargin: '-45% 0px -50% 0px' });
+  $$('main section[id]').forEach((s) => sio.observe(s));
+  on(window, 'resize', () => cur && mark(cur), { passive: true });
+
+  // hover decode on small mono links
+  on(document, 'pointerover', (e) => {
+    const s = e.target.closest && e.target.closest('[data-scramble]');
+    if (s && !s.contains(e.relatedTarget)) scramble(s, 450);
+  });
+
+  const stopCursor = initCursor(on);
 
   // cursor glow
   const glow = document.querySelector('.cursor-glow');
@@ -140,11 +225,13 @@ export function initFx() {
     });
   }
 
-  // scroll-linked timeline fill
+  // scroll-linked timeline fill + page progress bar
   const tl = document.querySelector('.timeline');
+  const bar = document.querySelector('.progress i');
   const onScroll = () => {
     const nav = document.getElementById('nav');
     if (nav) nav.classList.toggle('scrolled', window.scrollY > 30);
+    if (bar) { const max = document.documentElement.scrollHeight - window.innerHeight; bar.style.transform = `scaleX(${max > 0 ? clamp(window.scrollY / max, 0, 1).toFixed(4) : 0})`; }
     if (!tl) return;
     const r = tl.getBoundingClientRect();
     const fill = tl.querySelector('.tl-fill');
@@ -154,5 +241,5 @@ export function initFx() {
   on(window, 'scroll', onScroll, { passive: true });
   onScroll();
 
-  return () => { offs.forEach((f) => f()); io.disconnect(); clearTimeout(safety); };
+  return () => { offs.forEach((f) => f()); io.disconnect(); mio.disconnect(); sio.disconnect(); stopCursor(); clearTimeout(safety); };
 }

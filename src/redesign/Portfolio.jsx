@@ -9,6 +9,8 @@ const Learn = ({ href, children, ...rest }) => (
 );
 const ext = (url) => /^https?:/.test(url || '');
 const first = profile.name.split(' ')[0];
+const pad = (n) => String(n).padStart(2, '0');
+const now = experience[0];
 
 /* project categories for the filter */
 const tagOf = (p) => {
@@ -22,21 +24,106 @@ const tagOf = (p) => {
 };
 const FILTERS = [['all', 'All'], ['ai', 'Applied AI'], ['health', 'Healthcare'], ['client', 'Client work'], ['build', 'Products & web']];
 
+/* ================= small pieces ================= */
+const fmtTime = () => {
+  try { return new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Kolkata' }).format(new Date()); } catch (_) { return ''; }
+};
+function Clock() {
+  const [t, setT] = useState(fmtTime);
+  useEffect(() => { const iv = setInterval(() => setT(fmtTime()), 20000); return () => clearInterval(iv); }, []);
+  return <span className="clock">{t} IST</span>;
+}
+
+/* Section title: words rise out of a mask; {em: '…'} parts use the italic serif. */
+function SectionHead({ n, label, title, sub }) {
+  let w = 0;
+  const out = [];
+  title.forEach((seg, si) => {
+    const em = typeof seg === 'object';
+    (em ? seg.em : seg).split(/(\s+)/).forEach((part, pi) => {
+      if (!part) return;
+      if (/^\s+$/.test(part)) { out.push(' '); return; }
+      out.push(<span className={'mw' + (em ? ' it' : '')} key={si + '-' + pi}><span style={{ '--i': w++ }}>{em ? <em>{part}</em> : part}</span></span>);
+    });
+  });
+  return (
+    <header className="sh">
+      <div className="sh-meta"><span className="sh-idx">({pad(n)})</span><span className="sh-label" data-scramble-in>{label}</span><i className="sh-rule" /></div>
+      <div className={'sh-main' + (sub ? '' : ' solo')}>
+        <h2 className="sh-title">{out}</h2>
+        {sub && <p className="sh-sub">{sub}</p>}
+      </div>
+    </header>
+  );
+}
+
+/* First visit in a session: short count-up, then the curtain lifts. */
+function Intro({ onLift, onDone }) {
+  const [n, setN] = useState(0);
+  const [lift, setLift] = useState(false);
+  const cb = useRef({ onLift, onDone });
+  cb.current = { onLift, onDone };
+  useEffect(() => {
+    let raf = 0;
+    let t1 = 0;
+    const t0 = performance.now();
+    const step = (t) => {
+      const k = Math.min(1, (t - t0) / 1150);
+      setN(Math.round((1 - Math.pow(1 - k, 3)) * 100));
+      if (k < 1) { raf = requestAnimationFrame(step); return; }
+      setLift(true);
+      cb.current.onLift();
+      t1 = setTimeout(() => cb.current.onDone(), 1000);
+    };
+    raf = requestAnimationFrame(step);
+    return () => { cancelAnimationFrame(raf); clearTimeout(t1); };
+  }, []);
+  return (
+    <div className={'intro' + (lift ? ' lift' : '')} aria-hidden="true">
+      <div className="intro-row"><span>{profile.name}</span><span>Portfolio © {new Date().getFullYear()}</span></div>
+      <div className="intro-mid">
+        <span className="intro-word"><span>Engineering software</span></span>
+        <span className="intro-word"><em>people trust.</em></span>
+      </div>
+      <div className="intro-row bottom">
+        <span className="intro-n">{String(n).padStart(3, '0')}</span>
+        <span className="intro-bar"><i style={{ transform: `scaleX(${n / 100})` }} /></span>
+      </div>
+    </div>
+  );
+}
+
 /* ================= shell ================= */
-function ThemeBar() {
+function ThemeMenu() {
+  const [open, setOpen] = useState(false);
   const [cur, setCur] = useState(() => document.documentElement.dataset.theme || 'obsidian');
+  const box = useRef(null);
   useEffect(() => {
     const h = () => setCur(document.documentElement.dataset.theme);
     window.addEventListener('themechange', h);
     return () => window.removeEventListener('themechange', h);
   }, []);
+  useEffect(() => {
+    if (!open) return undefined;
+    const away = (e) => { if (box.current && !box.current.contains(e.target)) setOpen(false); };
+    const esc = (e) => { if (e.key === 'Escape') setOpen(false); };
+    document.addEventListener('pointerdown', away);
+    document.addEventListener('keydown', esc);
+    return () => { document.removeEventListener('pointerdown', away); document.removeEventListener('keydown', esc); };
+  }, [open]);
   return (
-    <div className="themes" aria-label="Colour theme">
-      {THEMES.map(([t, n]) => (
-        <button key={t} className="theme-dot" data-t={t} aria-pressed={cur === t} aria-label={n} onClick={(e) => setTheme(t, e)}>
-          <span className="tip">{n}</span>
-        </button>
-      ))}
+    <div className="tmenu" ref={box}>
+      <button className="tm-btn" aria-label="Colour theme" aria-haspopup="true" aria-expanded={open} onClick={() => setOpen(!open)}>
+        <span className="theme-dot" data-t={cur} />
+      </button>
+      <div className={'tm-pop' + (open ? ' open' : '')} role="menu" aria-label="Colour theme">
+        <span className="tm-k">Theme</span>
+        {THEMES.map(([t, n], k) => (
+          <button key={t} role="menuitemradio" aria-checked={cur === t} tabIndex={open ? 0 : -1} style={{ '--i': k }} onClick={(e) => { setTheme(t, e); setOpen(false); }}>
+            <span className="theme-dot" data-t={t} /><span>{n}</span>
+          </button>
+        ))}
+      </div>
     </div>
   );
 }
@@ -51,8 +138,10 @@ function Nav() {
         <nav className="nav" id="nav" aria-label="Main">
           <a href="#top" className="logo" aria-label="Home"><span className="logo-mark" /><span>{first}<b>.</b></span></a>
           <ul className="menu">
-            {links.map(([h, l]) => <li key={h}><a className="menu-link" href={h}>{l}</a></li>)}
+            <li className="menu-pill" aria-hidden="true" />
+            {links.map(([h, l]) => <li key={h}><a className="menu-link" href={h}><span className="roll" data-t={l}><span>{l}</span></span></a></li>)}
           </ul>
+          <ThemeMenu />
           <a href={profile.resume} className="btn btn-sm btn-light magnetic nav-cta" download><span>Résumé</span></a>
           <button className="burger" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}><i /><i /></button>
         </nav>
@@ -61,6 +150,9 @@ function Nav() {
         <nav aria-label="Mobile">
           {links.map(([h, l], i) => <a key={h} href={h} style={{ '--i': i }} onClick={() => setOpen(false)}>{l}</a>)}
           <a href={profile.resume} download style={{ '--i': links.length }} onClick={() => setOpen(false)}>Résumé ↓</a>
+          <div className="mnav-themes" aria-label="Colour theme">
+            {THEMES.map(([t, n]) => <button key={t} className="theme-dot" data-t={t} aria-label={n} onClick={(e) => setTheme(t, e)} />)}
+          </div>
         </nav>
       </div>
     </>
@@ -68,53 +160,60 @@ function Nav() {
 }
 
 /* ================= hero ================= */
-const SWAP = ['LLM agents', 'clinical software', 'RAG systems', 'voice AI', 'full-stack products'];
-function Hero() {
-  const [inn, setIn] = useState(false);
+const SWAP = ['LLM agents', 'clinical software', 'RAG systems', 'voice AI', 'full-stack apps'];
+function Hero({ ready }) {
   const [i, setI] = useState(0);
   const [phase, setPhase] = useState('');
   useEffect(() => {
-    const t = setTimeout(() => setIn(true), 60);
-    if (reduceMotion()) return () => clearTimeout(t);
+    if (!ready || reduceMotion()) return undefined;
+    let t2 = 0;
     const iv = setInterval(() => {
       setPhase('out');
-      setTimeout(() => { setI((x) => (x + 1) % SWAP.length); setPhase('pre'); requestAnimationFrame(() => requestAnimationFrame(() => setPhase(''))); }, 520);
-    }, 2600);
-    return () => { clearTimeout(t); clearInterval(iv); };
-  }, []);
-  let w = 0;
-  const words = (txt) => txt.split(' ').map((x) => <span key={w} className="word" style={{ '--i': w++ }}>{x}</span>);
+      t2 = setTimeout(() => { setI((x) => (x + 1) % SWAP.length); setPhase('pre'); requestAnimationFrame(() => requestAnimationFrame(() => setPhase(''))); }, 480);
+    }, 2800);
+    return () => { clearInterval(iv); clearTimeout(t2); };
+  }, [ready]);
   return (
-    <section className="hero" id="top">
-      <div className="container hero-grid">
-        <div className="hero-copy">
-          <a href="#contact" className="pill reveal"><span className="pulse-dot" /><span className="shimmer-organic">Open to SDE & AI engineer roles</span><svg viewBox="0 0 16 16" className="pill-arrow"><path d="M5 3l5 5-5 5" /></svg></a>
-          <h1 className={'headline' + (inn ? ' is-in' : '')}>
-            <span className="split">{words('I build')}</span>
-            <span className="swap-wrap word" style={{ '--i': 2.5 }}><span className={'swap ' + phase}>{SWAP[i]}</span></span>
-            <span className="split"><span className="word" style={{ '--i': 4 }}><em className="shimmer">people trust.</em></span></span>
-          </h1>
-          <p className="lead reveal" style={{ '--d': '.5s' }}>
-            I’m <b>{profile.name}</b>, a software engineer in {profile.location}. I ship <b>medical-device software used in hospitals</b> and <b>LLM agents with guardrails</b>, from signal processing to the UI.
-          </p>
-          <div className="cta-row reveal" style={{ '--d': '.65s' }}>
-            <a href="#work" className="btn btn-primary magnetic"><span>See my work</span><Arrow /></a>
-            <Learn href={profile.resume} download>Download résumé</Learn>
+    <section className={'hero' + (ready ? ' is-in' : '')} id="top">
+      <div className="container">
+        <div className="hero-meta hr" style={{ '--d': '.05s' }}>
+          <a href="#contact" className="avail"><span className="pulse-dot" />Available for SDE &amp; AI engineer roles</a>
+          <span className="hm">{profile.location}</span>
+          <span className="hm"><Clock /></span>
+        </div>
+        <div className="hero-grid">
+          <div className="hero-copy">
+            <h1 className="headline">
+              <span className="line" style={{ '--i': 0 }}><span>I build</span></span>
+              <span className="line swap-line" style={{ '--i': 1 }}><span><em className={'swap ' + phase}>{SWAP[i]}</em></span></span>
+              <span className="line" style={{ '--i': 2 }}><span>people trust.</span></span>
+            </h1>
+            <p className="lead hr" style={{ '--d': '.45s' }}>
+              I’m <b>{profile.name}</b>, a software engineer in {profile.location}. I ship <b>medical-device software used in hospitals</b> and <b>LLM agents with guardrails</b>, from signal processing to the UI.
+            </p>
+            <div className="cta-row hr" style={{ '--d': '.55s' }}>
+              <a href="#work" className="btn btn-primary magnetic"><span>See my work</span><Arrow /></a>
+              <Learn href={profile.resume} download>Download résumé</Learn>
+            </div>
           </div>
-          <div className="hero-social reveal" style={{ '--d': '.8s' }}>
-            <a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-            <a href={`mailto:${profile.email}`}>Email ↗</a>
+          <div className="hero-visual hr" style={{ '--d': '.25s' }}>
+            <div className="portrait" data-tilt data-tilt-max="6">
+              <div className="arch"><div className="glare" /></div>
+              <div className="cut"><img src="/divyansh-cutout.webp" alt={profile.name} width="680" height="680" fetchpriority="high" /></div>
+              <div className="float f1"><span className="f-ico gm">♥</span><div><b>1.2M ECGs</b><small>evaluated on CardioX</small></div></div>
+              <div className="float f2"><span className="f-ico wa">✓</span><div><b>3 hospitals</b><small>500+ patients a day</small></div></div>
+              <div className="float f3"><b>10-agent</b><small>SiteSmith voice → website</small></div>
+            </div>
           </div>
         </div>
-        <div className="hero-visual reveal" style={{ '--d': '.3s' }}>
-          <div className="portrait" data-tilt data-tilt-max="10">
-            <div className="orbit o1"><i /></div><div className="orbit o2"><i /></div>
-            <div className="portrait-frame"><img src={profile.photo} alt={profile.name} width="340" height="420" /><div className="glare" /></div>
-            <div className="float f1"><span className="f-ico gm">♥</span><div><b>1.2M ECGs</b><small>evaluated on CardioX</small></div></div>
-            <div className="float f2"><span className="f-ico wa">✓</span><div><b>3 hospitals</b><small>500+ patients a day</small></div></div>
-            <div className="float f3"><b>10-agent</b><small>SiteSmith voice → website</small></div>
-          </div>
+        <div className="hero-foot hr" style={{ '--d': '.7s' }}>
+          <span className="scroll-cue" aria-hidden="true"><i />Scroll</span>
+          <span className="hero-social">
+            <a href={profile.github} target="_blank" rel="noopener noreferrer" data-scramble>GitHub ↗</a>
+            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" data-scramble>LinkedIn ↗</a>
+            <a href={`mailto:${profile.email}`} data-scramble>Email ↗</a>
+          </span>
+          <span className="now"><span className="now-k">Now</span>{now.role} · {now.company}</span>
         </div>
       </div>
       <div className="marquee" aria-hidden="true"><div className="marquee-track">
@@ -127,9 +226,13 @@ function Hero() {
 function Stats() {
   const s = [['1.2', 'M', 'ECGs evaluated on CardioX'], ['99.0', '%', 'HR agreement vs GE 12SL'], ['130', 'K', 'lines in a production app'], ['3', '', 'hospitals, 500+ patients/day']];
   return (
-    <section className="stats container">
+    <section className="stats container" aria-label="Highlights">
       {s.map(([n, u, l], k) => (
-        <div className="stat reveal" key={l} style={{ '--d': `${k * 0.1}s` }}><span className="num" data-count={n}>0</span><span className="unit">{u}</span><p>{l}</p></div>
+        <div className="stat reveal" key={l} style={{ '--d': `${k * 0.08}s` }}>
+          <span className="st-idx">{pad(k + 1)}</span>
+          <div className="st-val"><span className="num" data-count={n}>0</span><span className="unit">{u}</span></div>
+          <p>{l}</p>
+        </div>
       ))}
     </section>
   );
@@ -139,12 +242,12 @@ function Stats() {
 function CaseStudies() {
   return (
     <section className="section container" id="work">
-      <div className="section-head reveal"><span className="eyebrow">Selected work</span><h2>Problems I’ve <em>actually solved</em>.</h2><p>Problem → what I built → the hard part → the result.</p></div>
+      <SectionHead n={1} label="Selected work" title={['Problems I’ve ', { em: 'actually solved' }, '.']} sub="Problem → what I built → the hard part → the result." />
       <div className="cases">
         {caseStudies.map((c, k) => (
           <article className="case-card spot reveal" key={c.name} style={{ '--acc': c.accent }}>
             <div className="cc-head">
-              <span className="cc-n">0{k + 1}</span>
+              <span className="cc-n">{pad(k + 1)}</span>
               <div><h3>{c.name}</h3><p className="cc-cat">{c.cat}</p></div>
               {c.link ? <a className="btn btn-ghost btn-sm" href={c.link} target="_blank" rel="noopener noreferrer">{c.linkLabel || 'Open ↗'}</a> : <span className="cc-note">{c.linkNote}</span>}
             </div>
@@ -171,7 +274,7 @@ function Experience() {
   const [open, setOpen] = useState(0);
   return (
     <section className="section container" id="experience">
-      <div className="section-head reveal"><span className="eyebrow">Experience</span><h2>Where I’ve <em>been building</em>.</h2></div>
+      <SectionHead n={2} label="Experience" title={['Where I’ve ', { em: 'been building' }, '.']} sub="Medical devices, applied AI and client products since 2023." />
       <ol className="timeline">
         <div className="tl-line"><i className="tl-fill" /></div>
         {experience.map((e, k) => (
@@ -225,7 +328,7 @@ function Projects() {
 
   return (
     <section className="section container" id="projects">
-      <div className="section-head reveal"><span className="eyebrow">Projects</span><h2>Everything <em>I’ve shipped</em>.</h2><p>Click any project for details.</p></div>
+      <SectionHead n={3} label="Projects" title={['Everything ', { em: 'I’ve shipped' }, '.']} sub="Filter by area. Click any project for the full story." />
       <div className="filters-row reveal">
         <div className="filters" ref={bar} role="tablist" aria-label="Filter projects">
           {FILTERS.map(([k, l]) => <button key={k} role="tab" aria-selected={f === k} onClick={() => pick(k)}>{l}<sup>{count(k)}</sup></button>)}
@@ -234,7 +337,7 @@ function Projects() {
       </div>
       <div className="projects">
         {list.filter((p) => f === 'all' || p.tags.includes(f)).map((p) => (
-          <article key={p.name} className="project spot" style={{ '--acc': p.accent, viewTransitionName: 'p-' + p.name.replace(/[^a-z0-9]/gi, '') }}
+          <article key={p.name} className="project spot" data-cursor="View" style={{ '--acc': p.accent, viewTransitionName: 'p-' + p.name.replace(/[^a-z0-9]/gi, '') }}
             tabIndex={0} role="button" aria-label={`Open ${p.name}`} onClick={() => setSel(p)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSel(p); } }}>
             <div className={'p-art acc-art' + (p.cover ? ' has-cover' : '')}>
               {p.cover && <img className="p-cover" src={p.cover} alt="" loading="lazy" decoding="async" width="960" height="600" />}
@@ -284,7 +387,7 @@ function Projects() {
 function Hackathons() {
   return (
     <section className="section container">
-      <div className="section-head reveal"><span className="eyebrow">Hackathons & leadership</span><h2>Beyond <em>the day job</em>.</h2></div>
+      <SectionHead n={4} label="Hackathons & leadership" title={['Beyond ', { em: 'the day job' }, '.']} />
       <div className="bento hack">
         {hackathons.map((h, k) => (
           <article className="card spot reveal" data-tilt data-tilt-max="5" key={h.name} style={{ '--d': `${k * 0.08}s`, '--acc': h.color }}>
@@ -302,16 +405,12 @@ function Hackathons() {
 function Skills() {
   return (
     <section className="section container" id="skills">
-      <div className="section-head reveal"><span className="eyebrow">Skills</span><h2>The <em>toolbox</em>.</h2></div>
-      <div className="skills">
+      <SectionHead n={5} label="Skills" title={['The ', { em: 'toolbox' }, '.']} sub="What I use day to day, grouped by where it gets used." />
+      <div className="skillset">
         {skills.map((g, k) => (
-          <div className="skill-group reveal" key={g.label} style={{ '--d': `${(k % 2) * 0.08}s`, '--acc': g.color }}>
-            <h3>{g.label.replace('// ', '')}</h3>
-            <ul className="skill-list">
-              {g.items.map((s) => (
-                <li key={s.name}><span>{s.name}</span><span className="dots" aria-label={`${s.level} of 5`}>{[1, 2, 3, 4, 5].map((d) => <i key={d} className={d <= s.level ? 'on' : ''} style={{ '--k': d }} />)}</span></li>
-              ))}
-            </ul>
+          <div className="skl-col reveal" key={g.label} style={{ '--d': `${k * 0.08}s`, '--acc': g.color }}>
+            <div className="skl-head"><span className="skl-n">{pad(k + 1)}</span><h3>{g.label.replace('// ', '')}</h3></div>
+            <ul>{g.items.map((it) => <li key={it.name}>{it.name}</li>)}</ul>
           </div>
         ))}
       </div>
@@ -319,10 +418,26 @@ function Skills() {
   );
 }
 
+/* Big moving line that leads into contact. */
+function Band() {
+  const items = ['Available for work', 'Let’s build something people trust'];
+  return (
+    <a href="#contact" className="band" data-cursor="Say hi" aria-label="Go to the contact form">
+      <div className="band-track" aria-hidden="true">
+        {[0, 1].map((k) => (
+          <span className="band-set" key={k}>
+            {items.map((t, j) => <span key={j}><b className={j % 2 ? 'o' : ''}>{t}</b><i>✦</i></span>)}
+          </span>
+        ))}
+      </div>
+    </a>
+  );
+}
+
 function Testimonials() {
   return (
     <section className="section container">
-      <div className="section-head reveal"><span className="eyebrow">Kind words</span><h2>What clients <em>say</em>.</h2></div>
+      <SectionHead n={6} label="Kind words" title={['What clients ', { em: 'say' }, '.']} />
       <div className="quotes">
         {testimonials.map((t, k) => (
           <figure className="quote card spot reveal" key={t.author} style={{ '--d': `${k * 0.08}s` }}>
@@ -377,11 +492,10 @@ function Contact() {
   );
   return (
     <section className="section container" id="contact">
+      <SectionHead n={7} label="Contact" title={['Let’s build ', { em: 'something' }, '.']} sub="Hiring, a project, or just a question. I usually reply the same day." />
       <div className="contact-card reveal">
         <div className="contact-copy">
-          <span className="eyebrow">Contact</span>
-          <h2>Let’s build <em>something</em>.</h2>
-          <p>Hiring, a project, or just a question. I usually reply the same day.</p>
+          <p className="cc-lead">The fastest way to reach me is WhatsApp. Email works too.</p>
           <ul className="contact-list">
             <li><span>✉️</span><div><b>Email</b>
               <button className={'copy-btn' + (copied ? ' copied' : '')} type="button" onClick={async () => { try { await navigator.clipboard.writeText(profile.email); } catch (_) {} setCopied(true); toast('Email copied', profile.email); setTimeout(() => setCopied(false), 1800); }}>
@@ -419,10 +533,21 @@ function Footer() {
   return (
     <footer className="footer">
       <div className="container">
+        <div className="foot-top">
+          <div><span className="foot-k">Email</span><a className="foot-mail" href={`mailto:${profile.email}`}>{profile.email}</a></div>
+          <div><span className="foot-k">Local time</span><span className="foot-v"><Clock /></span></div>
+          <div><span className="foot-k">Elsewhere</span>
+            <span className="foot-links">
+              <a href={profile.github} target="_blank" rel="noopener noreferrer" data-scramble>GitHub ↗</a>
+              <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" data-scramble>LinkedIn ↗</a>
+              <a href={profile.resume} download data-scramble>Résumé ↓</a>
+            </span>
+          </div>
+        </div>
         <div className="big-word" aria-hidden="true"><span>{first.toUpperCase()}</span></div>
         <div className="foot-row">
           <span>© {new Date().getFullYear()} {profile.name}</span>
-          <span className="socials"><a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a><a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a><a href={profile.resume} download>Résumé</a></span>
+          <span>Designed &amp; built by me · React</span>
           <a href="#top" className="learn">Back to top <span className="learn-arrow up"><svg viewBox="0 0 16 16"><path d="M8 13V3M4 7l4-4 4 4" /></svg></span></a>
         </div>
       </div>
@@ -432,17 +557,29 @@ function Footer() {
 
 /* ================= page ================= */
 export default function Portfolio({ children }) {
+  const [intro, setIntro] = useState(() => {
+    try { return !reduceMotion() && !sessionStorage.getItem('pf-intro'); } catch (_) { return false; }
+  });
+  const [ready, setReady] = useState(!intro);
   useEffect(() => initFx(), []);
+  useEffect(() => { document.documentElement.classList.toggle('pf-ready', ready); }, [ready]);
+  const lift = () => {
+    setReady(true);
+    try { sessionStorage.setItem('pf-intro', '1'); } catch (_) {}
+  };
   return (
     <>
+      {intro && <Intro onLift={lift} onDone={() => setIntro(false)} />}
       <a className="skip" href="#main">Skip to content</a>
+      <div className="progress" aria-hidden="true"><i /></div>
       <div className="grain" aria-hidden="true" />
       <div className="aurora" aria-hidden="true"><i /><i /><i /></div>
       <div className="cursor-glow" aria-hidden="true" />
+      <div className="cursor" aria-hidden="true"><span className="c-ring"><span className="c-circle"><span className="c-label" /></span></span><span className="c-dot" /></div>
       <div className="toasts" id="toasts" aria-live="polite" />
       <Nav />
       <main id="main">
-        <Hero />
+        <Hero ready={ready} />
         <Stats />
         <CaseStudies />
         <Experience />
@@ -450,10 +587,10 @@ export default function Portfolio({ children }) {
         <Hackathons />
         <Skills />
         <Testimonials />
+        <Band />
         <Contact />
       </main>
       <Footer />
-      <ThemeBar />
       {children}
     </>
   );
