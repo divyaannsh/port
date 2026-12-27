@@ -199,7 +199,7 @@ function Hero({ ready }) {
           <div className="hero-visual hr" style={{ '--d': '.25s' }}>
             <div className="portrait" data-tilt data-tilt-max="6">
               <div className="arch"><div className="glare" /></div>
-              <div className="cut"><img src="/divyansh-cutout.webp" alt={profile.name} width="680" height="680" fetchpriority="high" /></div>
+              <div className="cut"><img src="/divyansh-portrait.webp" alt={profile.name} width="1088" height="1120" fetchpriority="high" decoding="async" /></div>
               <div className="float f1"><span className="f-ico gm">♥</span><div><b>1.2M ECGs</b><small>evaluated on CardioX</small></div></div>
               <div className="float f2"><span className="f-ico wa">✓</span><div><b>3 hospitals</b><small>500+ patients a day</small></div></div>
               <div className="float f3"><b>10-agent</b><small>SiteSmith voice → website</small></div>
