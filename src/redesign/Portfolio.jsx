@@ -1,6 +1,6 @@
 // Redesigned portfolio. All content comes from ../data/portfolio.js.
 import { useEffect, useRef, useState } from 'react';
-import { experience, projects, hackathons, skills, testimonials, caseStudies, profile } from '../data/portfolio';
+import { experience, projects, hackathons, openSource, skills, testimonials, caseStudies, profile } from '../data/portfolio';
 import { initFx, toast, confetti, setTheme, THEMES, reduceMotion } from './fx';
 
 const Arrow = () => <svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" /></svg>;
@@ -131,7 +131,7 @@ function ThemeMenu() {
 function Nav() {
   const [open, setOpen] = useState(false);
   useEffect(() => { document.body.classList.toggle('menu-open', open); }, [open]);
-  const links = [['#work', 'Work'], ['#experience', 'Experience'], ['#projects', 'Projects'], ['#skills', 'Skills'], ['#contact', 'Contact']];
+  const links = [['#work', 'Work'], ['#experience', 'Experience'], ['#projects', 'Projects'], ['#opensource', 'Open source'], ['#skills', 'Skills'], ['#contact', 'Contact']];
   return (
     <>
       <header className="nav-wrap">
@@ -402,10 +402,34 @@ function Hackathons() {
   );
 }
 
+function OpenSource() {
+  return (
+    <section className="section container" id="opensource">
+      <SectionHead n={5} label="Open source" title={['Code other people ', { em: 'merged' }, '.']} sub="Public contributions to biomedical signal-processing projects on GitHub." />
+      <div className="bento oss">
+        {openSource.map((o, k) => (
+          <a className="card spot reveal oss-card" data-tilt data-tilt-max="4" href={o.url} target="_blank" rel="noopener noreferrer" key={o.url} style={{ '--d': `${k * 0.08}s` }} data-cursor="View">
+            <div className="oss-top">
+              <span className="oss-repo">{o.repo} · {o.kind}</span>
+              <span className={'oss-status ' + (o.status === 'Merged' ? 'is-merged' : 'is-open')}>{o.status}</span>
+            </div>
+            <h3>{o.title}</h3>
+            <p>{o.desc}</p>
+            <div className="oss-foot">
+              <ul className="oss-tags">{o.tags.map((t) => <li key={t}>{t}</li>)}</ul>
+              <span className="learn">On GitHub <span className="learn-arrow"><Arrow /></span></span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function Skills() {
   return (
     <section className="section container" id="skills">
-      <SectionHead n={5} label="Skills" title={['The ', { em: 'toolbox' }, '.']} sub="What I use day to day, grouped by where it gets used." />
+      <SectionHead n={6} label="Skills" title={['The ', { em: 'toolbox' }, '.']} sub="What I use day to day, grouped by where it gets used." />
       <div className="skillset">
         {skills.map((g, k) => (
           <div className="skl-col reveal" key={g.label} style={{ '--d': `${k * 0.08}s`, '--acc': g.color }}>
@@ -437,7 +461,7 @@ function Band() {
 function Testimonials() {
   return (
     <section className="section container">
-      <SectionHead n={6} label="Kind words" title={['What clients ', { em: 'say' }, '.']} />
+      <SectionHead n={7} label="Kind words" title={['What clients ', { em: 'say' }, '.']} />
       <div className="quotes">
         {testimonials.map((t, k) => (
           <figure className="quote card spot reveal" key={t.author} style={{ '--d': `${k * 0.08}s` }}>
@@ -492,7 +516,7 @@ function Contact() {
   );
   return (
     <section className="section container" id="contact">
-      <SectionHead n={7} label="Contact" title={['Let’s build ', { em: 'something' }, '.']} sub="Hiring, a project, or just a question. I usually reply the same day." />
+      <SectionHead n={8} label="Contact" title={['Let’s build ', { em: 'something' }, '.']} sub="Hiring, a project, or just a question. I usually reply the same day." />
       <div className="contact-card reveal">
         <div className="contact-copy">
           <p className="cc-lead">The fastest way to reach me is WhatsApp. Email works too.</p>
@@ -585,6 +609,7 @@ export default function Portfolio({ children }) {
         <Experience />
         <Projects />
         <Hackathons />
+        <OpenSource />
         <Skills />
         <Testimonials />
         <Band />

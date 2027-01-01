@@ -345,6 +345,49 @@ export const hackathons = [
   },
 ];
 
+export const openSource = [
+  {
+    repo: 'EEG Studio',
+    kind: 'Pull request #9',
+    status: 'Merged',
+    period: 'Dec 2026',
+    title: 'HRV validation against NeuroKit2',
+    desc: 'Added a validation suite for heart-rate variability from an ECG channel: synthetic ECG with known beat times at 250, 500 and 1000 Hz, exact checks of R peaks, HR, SDNN, RMSSD and pNN50 in CI, and a comparison with NeuroKit2 across 9,335 beats. It found and documented two differences (the pNN50 denominator and 3 missed weak beats) without changing any output.',
+    tags: ['Python', 'Signal processing', 'pytest', 'GitHub Actions'],
+    url: 'https://github.com/Alipour-dev-ux/eeg-studio/pull/9',
+  },
+  {
+    repo: 'EEG Studio',
+    kind: 'Pull request #7',
+    status: 'Merged',
+    period: 'Dec 2026',
+    title: 'Fix a crash in hrv_from_ecg',
+    desc: 'When every RR interval fell outside the plausible 0.3–2.0 s range (a very fast rhythm or a noisy channel), the HRV command crashed with an IndexError. The variability measures now come back as NaN instead, with a regression test that fails before the fix.',
+    tags: ['Python', 'Bug fix', 'Testing'],
+    url: 'https://github.com/Alipour-dev-ux/eeg-studio/pull/7',
+  },
+  {
+    repo: 'EEG Studio',
+    kind: 'Issue #8',
+    status: 'In progress',
+    period: 'Dec 2026',
+    title: 'One missed beat inflates HRV',
+    desc: 'Showed that a single missed or ectopic beat in two minutes of ECG pushes RMSSD to 93.6 ms, well above normal resting values, with no quality warning. Proposed a three-step fix; the validation part is merged and the quality flags are next.',
+    tags: ['HRV', 'ECG', 'Data quality'],
+    url: 'https://github.com/Alipour-dev-ux/eeg-studio/issues/8',
+  },
+  {
+    repo: 'NeuroKit2',
+    kind: 'Issue #1292',
+    status: 'Reported',
+    period: 'Dec 2026',
+    title: 'pNN50 docs vs code mismatch',
+    desc: 'Found while validating EEG Studio: NeuroKit2 documents pNN50 as a share of successive differences (N−1) but computes it over RR intervals (N). Reported with a worked example and asked which definition is intended.',
+    tags: ['NeuroKit2', 'HRV', 'Documentation'],
+    url: 'https://github.com/neuropsychology/NeuroKit/issues/1292',
+  },
+];
+
 export const skills = [
   {
     label: '// Applied AI',

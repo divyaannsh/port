@@ -954,6 +954,19 @@ html { scroll-padding-top: 90px; }
 
 /* hackathons, skills, testimonials */
 .bento.hack { grid-template-columns: repeat(3, 1fr); }
+.bento.oss { grid-template-columns: repeat(2, 1fr); }
+.oss-card { display: flex; flex-direction: column; gap: 10px; color: inherit; text-decoration: none; }
+.oss-card h3 { margin: 4px 0 0; }
+.oss-card p { margin: 0; flex: 1; }
+.oss-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.oss-repo { font-family: var(--mono); font-size: .75rem; color: var(--muted); }
+.oss-status { font-size: .74rem; padding: 3px 10px; border-radius: 999px; border: 1px solid; white-space: nowrap; }
+.oss-status::before { content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: currentColor; margin-right: 6px; vertical-align: 1px; }
+.oss-status.is-merged { color: #a371f7; border-color: color-mix(in srgb, #a371f7 45%, transparent); background: color-mix(in srgb, #a371f7 12%, transparent); }
+.oss-status.is-open { color: #3fb950; border-color: color-mix(in srgb, #3fb950 45%, transparent); background: color-mix(in srgb, #3fb950 12%, transparent); }
+.oss-foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; margin-top: 6px; }
+.oss-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; }
+.oss-tags li { font-family: var(--mono); font-size: .7rem; padding: 3px 8px; border-radius: 6px; border: 1px solid var(--line, rgba(127,127,127,.25)); color: var(--muted); }
 .hk-badge { display: inline-block; font-size: .78rem; padding: 4px 10px; border-radius: 999px; background: color-mix(in srgb, var(--acc, var(--a1)) 16%, transparent); color: var(--text); border: 1px solid color-mix(in srgb, var(--acc, var(--a1)) 35%, transparent); }
 .hk-org { font-family: var(--mono); font-size: .75rem; color: var(--muted) !important; margin: 0 0 10px !important; }
 .skills { grid-template-columns: repeat(2, 1fr); }
@@ -983,7 +996,7 @@ html { scroll-padding-top: 90px; }
 
 @media (max-width: 1020px) {
   .cc-grid, .cc-metrics { grid-template-columns: minmax(0, 1fr); }
-  .bento.hack, .quotes { grid-template-columns: minmax(0, 1fr); }
+  .bento.hack, .bento.oss, .quotes { grid-template-columns: minmax(0, 1fr); }
   .portrait { margin: 20px auto 0; }
 }
 @media (max-width: 720px) {
